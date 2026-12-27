@@ -2235,6 +2235,101 @@ uintptr_t dynarec64_AVX_66_0F38(dynarec_rv64_t* dyn, uintptr_t addr, uintptr_t i
                 SMWRITE2();
             }
             break;
+        case 0x96:
+        case 0x97:
+        case 0x98:
+        case 0x9A:
+        case 0x9C:
+        case 0x9E:
+        case 0xA6:
+        case 0xA7:
+        case 0xA8:
+        case 0xAA:
+        case 0xAC:
+        case 0xAE:
+        case 0xB6:
+        case 0xB7:
+        case 0xB8:
+        case 0xBA:
+        case 0xBC:
+        case 0xBE:
+            if (!cpuext.vector || cpuext.xtheadvector || cpuext.vlen < 16) {
+                DEFAULT;
+                break;
+            }
+            {
+                int form = (opcode >> 4) - 9; // 0:132, 1:213, 2:231
+                int low = opcode & 0x0F;
+                if (low == 0x6 || low == 0x7)
+                    INST_NAME(low == 0x6 ? "VFMADDSUB*PS/D Gx, Vx, Ex" : "VFMSUBADD*PS/D Gx, Vx, Ex");
+                else
+                    INST_NAME(low == 0x8 ? "VFMADD*PS/D Gx, Vx, Ex" : low == 0xA ? "VFMSUB*PS/D Gx, Vx, Ex" : low == 0xC ? "VFNMADD*PS/D Gx, Vx, Ex" : "VFNMSUB*PS/D Gx, Vx, Ex");
+                nextop = F8;
+                gd = ((nextop & 0x38) >> 3) + (rex.r << 3);
+                int sew = rex.w ? VECTOR_SEW64 : VECTOR_SEW32;
+                int bytes = 16 << vex.l;
+                int lmul = (cpuext.vlen < bytes) ? VECTOR_LMUL2 : VECTOR_LMUL1;
+                int vl = bytes >> sew;
+                simd_forget_fp_reg(dyn, ninst, x1, gd);
+                if (vex.v != gd) simd_forget_fp_reg(dyn, ninst, x1, vex.v);
+                int rm = -1;
+                if (MODREG) {
+                    rm = (nextop & 7) + (rex.b << 3);
+                    if (rm != gd && rm != vex.v) simd_forget_fp_reg(dyn, ninst, x1, rm);
+                } else {
+                    SMREAD();
+                    addr = geted(dyn, addr, ninst, nextop, &ed, x3, x2, &fixedaddress, rex, NULL, 0, 0);
+                }
+                rvv_set_config(dyn, ninst, x1, sew, lmul, vl);
+                int q2 = vpu_get_scratch_lmul(dyn, lmul); // gd
+                int q0 = vpu_get_scratch_lmul(dyn, lmul); // vex.v
+                int q1 = vpu_get_scratch_lmul(dyn, lmul); // ex
+                ADDI(x1, xEmu, XMMOFF(gd));
+                VLE_V(q2, x1, sew, VECTOR_UNMASKED, VECTOR_NFIELD1);
+                ADDI(x1, xEmu, XMMOFF(vex.v));
+                VLE_V(q0, x1, sew, VECTOR_UNMASKED, VECTOR_NFIELD1);
+                if (MODREG) {
+                    ADDI(x1, xEmu, XMMOFF(rm));
+                    VLE_V(q1, x1, sew, VECTOR_UNMASKED, VECTOR_NFIELD1);
+                } else {
+                    VLE_V(q1, ed, sew, VECTOR_UNMASKED, VECTOR_NFIELD1);
+                }
+                if (low == 0x6 || low == 0x7) {
+                    VECTOR_LOAD_VMASK(low == 0x6 ? 0x55 : 0xAA, x4);
+                    if (form == 0) { // 132: gd*ex -/+ vx
+                        VFSGNJN_VV(q0, q0, q0, VECTOR_MASKED);
+                        VFMADD_VV(q2, q0, q1, VECTOR_UNMASKED);
+                    } else if (form == 1) { // 213: vx*gd -/+ ex
+                        VFSGNJN_VV(q1, q1, q1, VECTOR_MASKED);
+                        VFMADD_VV(q2, q1, q0, VECTOR_UNMASKED);
+                    } else { // 231: vx*ex -/+ gd
+                        VFSGNJN_VV(q2, q2, q2, VECTOR_MASKED);
+                        VFMACC_VV(q2, q0, q1, VECTOR_UNMASKED);
+                    }
+                } else if (form == 0) { // 132: gd*ex +/- vx
+                    if (low == 0x8) VFMADD_VV(q2, q0, q1, VECTOR_UNMASKED);
+                    else if (low == 0xA) VFMSUB_VV(q2, q0, q1, VECTOR_UNMASKED);
+                    else if (low == 0xC) VFNMSUB_VV(q2, q0, q1, VECTOR_UNMASKED);
+                    else VFNMADD_VV(q2, q0, q1, VECTOR_UNMASKED);
+                } else if (form == 1) { // 213: vx*gd +/- ex
+                    if (low == 0x8) VFMADD_VV(q2, q1, q0, VECTOR_UNMASKED);
+                    else if (low == 0xA) VFMSUB_VV(q2, q1, q0, VECTOR_UNMASKED);
+                    else if (low == 0xC) VFNMSUB_VV(q2, q1, q0, VECTOR_UNMASKED);
+                    else VFNMADD_VV(q2, q1, q0, VECTOR_UNMASKED);
+                } else { // 231: vx*ex +/- gd
+                    if (low == 0x8) VFMACC_VV(q2, q0, q1, VECTOR_UNMASKED);
+                    else if (low == 0xA) VFMSAC_VV(q2, q0, q1, VECTOR_UNMASKED);
+                    else if (low == 0xC) VFNMSAC_VV(q2, q0, q1, VECTOR_UNMASKED);
+                    else VFNMACC_VV(q2, q0, q1, VECTOR_UNMASKED);
+                }
+                ADDI(x1, xEmu, XMMOFF(gd));
+                VSE_V(q2, x1, sew, VECTOR_UNMASKED, VECTOR_NFIELD1);
+                if (!vex.l) {
+                    SD(xZR, xEmu, YMMOFF(gd));
+                    SD(xZR, xEmu, YMMOFF(gd) + 8);
+                }
+            }
+            break;
         case 0xDC:
             INST_NAME("VAESENC Gx, Vx, Ex");
             nextop = F8;
