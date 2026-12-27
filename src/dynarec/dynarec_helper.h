@@ -79,11 +79,13 @@
 #define SMEND()                                                                                \
     do {                                                                                       \
         /* If there is any guest memory write, which is a SEQ, then compute the last_write. */ \
-        if (dyn->smwrite && (STRONGMEM_LEVEL() >= STRONGMEM_LAST_WRITE)) {                     \
-            int i = ninst;                                                                     \
+        if (dyn->smwrite) {                                                                    \
+            int i = (ninst < dyn->size) ? ninst : (dyn->size - 1);                             \
             while (i >= 0 && !dyn->insts[i].will_write)                                        \
                 --i;                                                                           \
-            if (i >= 0) { dyn->insts[i].last_write = 1; }                                      \
+            if (i >= 0 && dyn->insts[i].x64.strongmem >= STRONGMEM_LAST_WRITE) {               \
+                dyn->insts[i].last_write = 1;                                                  \
+            }                                                                                  \
         }                                                                                      \
         dyn->smwrite = 0;                                                                      \
     } while (0)
@@ -177,16 +179,14 @@
     } while (0)
 
 // Will be put at the end of the SEQ
-#define SMEND()                                                         \
-    do {                                                                \
-        if (STRONGMEM_LEVEL()) {                                        \
-            /* It's a SEQ, put a barrier here. */                       \
-            if (dyn->smwrite) {                                         \
-                /* Check if the next instruction has a end loop mark */ \
-                DMB_ISHST();                                            \
-            }                                                           \
-        }                                                               \
-        dyn->smwrite = 0;                                               \
+#define SMEND()                                                     \
+    do {                                                            \
+        if (dyn->smwrite) {                                         \
+            /* It's a SEQ, put a barrier here. */                   \
+            /* Check if the next instruction has a end loop mark */ \
+            DMB_ISHST();                                            \
+        }                                                           \
+        dyn->smwrite = 0;                                           \
     } while (0)
 
 // The barrier.

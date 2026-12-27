@@ -533,7 +533,7 @@ static void* findkey_destructorFct(void* fct)
 
 int EXPORT my32_pthread_once(x64emu_t* emu, int* once, void* cb)
 {
-    if(*once==1)    // quick test first
+    if(__atomic_load_n(once, __ATOMIC_ACQUIRE)==1)    // quick test first
         return 0;
     if(__sync_bool_compare_and_swap(once, 0, 2)) {
         // make some room and align R_RSP before doing the call (maybe it would be simpler to just use Callback functions)
@@ -544,20 +544,24 @@ int EXPORT my32_pthread_once(x64emu_t* emu, int* once, void* cb)
         DynaCall(emu, (uintptr_t)cb, 0);
         R_ESP = R_EBP;          // mov rsp, rbp
         R_EBP = Pop32(emu);     // pop rbp
-        *once = 1;
-        __sync_synchronize();
+        __atomic_store_n(once, 1, __ATOMIC_RELEASE);
     } else {
-        // nope, functionis running, wait until it's done
-        // adding the same workaround as in 64bits version, just in case
-        struct timespec ts;
-        clock_gettime(CLOCK_MONOTONIC_COARSE, &ts);
-        uint64_t t = ts.tv_sec*1000000000LL + ts.tv_nsec;
-        while(*once!=1) {
-            sched_yield();
+        // nope, function is running, wait until it's done
+        if(box64_wine) {
+            // adding the same workaround as in 64bits version, just in case
+            struct timespec ts;
             clock_gettime(CLOCK_MONOTONIC_COARSE, &ts);
-            if((ts.tv_sec*1000000000LL + ts.tv_nsec)-t>10*1000000LL)    // if wait last for more than 10ms, force as completed
-                *once = 1;
-            __sync_synchronize();
+            uint64_t t = ts.tv_sec*1000000000LL + ts.tv_nsec;
+            while(__atomic_load_n(once, __ATOMIC_ACQUIRE)!=1) {
+                sched_yield();
+                clock_gettime(CLOCK_MONOTONIC_COARSE, &ts);
+                if((ts.tv_sec*1000000000LL + ts.tv_nsec)-t>10*1000000LL)    // if wait lasts for more than 10ms, force as completed
+                    __atomic_store_n(once, 1, __ATOMIC_RELEASE);
+            }
+        } else {
+            while(__atomic_load_n(once, __ATOMIC_ACQUIRE)!=1) {
+                sched_yield();
+            }
         }
     }
     return 0;

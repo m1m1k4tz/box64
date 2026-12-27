@@ -827,7 +827,7 @@ static void* findkey_dtorFct(void* fct)
 // custom implementation of pthread_once...
 int EXPORT my_pthread_once(x64emu_t* emu, int* once, void* cb)
 {
-	if(*once==1)	// quick test first
+	if(__atomic_load_n(once, __ATOMIC_ACQUIRE)==1)	// quick test first
 		return 0;
 	if(__sync_bool_compare_and_swap(once, 0, 2)) {
 		// can run the function
@@ -840,21 +840,25 @@ int EXPORT my_pthread_once(x64emu_t* emu, int* once, void* cb)
 
 		R_RSP = R_RBP;          // mov rsp, rbp
 		R_RBP = Pop64(emu);     // pop rbp
-		*once = 1;
-		__sync_synchronize();
+		__atomic_store_n(once, 1, __ATOMIC_RELEASE);
 	} else {
-		// nope, functionis running, wait until it's done
-		// this is a workaround for an issue in some EA Launcher programs,
-		// were some sort of deadlock happens on a pthread_once for wine's register_builtins
-		struct timespec ts;
-		clock_gettime(CLOCK_MONOTONIC_COARSE, &ts);
-		uint64_t t = ts.tv_sec*1000000000LL + ts.tv_nsec;
-		while(*once!=1) {
-			sched_yield();
+		// nope, function is running, wait until it's done
+		if(box64_wine) {
+			// this is a workaround for an issue in some EA Launcher programs,
+			// where some sort of deadlock happens on a pthread_once for wine's register_builtins
+			struct timespec ts;
 			clock_gettime(CLOCK_MONOTONIC_COARSE, &ts);
-			if((ts.tv_sec*1000000000LL + ts.tv_nsec)-t>10*1000000LL)	// if wait last for more than 10ms, force as completed
-				*once = 1;
-			__sync_synchronize();
+			uint64_t t = ts.tv_sec*1000000000LL + ts.tv_nsec;
+			while(__atomic_load_n(once, __ATOMIC_ACQUIRE)!=1) {
+				sched_yield();
+				clock_gettime(CLOCK_MONOTONIC_COARSE, &ts);
+				if((ts.tv_sec*1000000000LL + ts.tv_nsec)-t>10*1000000LL)	// if wait lasts for more than 10ms, force as completed
+					__atomic_store_n(once, 1, __ATOMIC_RELEASE);
+			}
+		} else {
+			while(__atomic_load_n(once, __ATOMIC_ACQUIRE)!=1) {
+				sched_yield();
+			}
 		}
 	}
 	return 0;

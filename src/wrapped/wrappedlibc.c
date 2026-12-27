@@ -2433,41 +2433,59 @@ typedef int (*__compar_d_fn_t)(const void*, const void*, void*);
 static size_t qsort_r_partition(void* base, size_t size, __compar_d_fn_t compar, void* arg, size_t lo, size_t hi)
 {
     void* tmp = alloca(size);
-    void* pivot = ((char*)base) + lo * size;
+    size_t mid = lo + (hi - lo) / 2;
+    void* base_mid = ((char*)base) + mid * size;
+    void* base_hi = ((char*)base) + hi * size;
+    if (mid != hi) {
+        memcpy(tmp, base_mid, size);
+        memcpy(base_mid, base_hi, size);
+        memcpy(base_hi, tmp, size);
+    }
+    void* pivot = base_hi;
     size_t i = lo;
-    for (size_t j = lo; j <= hi; j++)
+    for (size_t j = lo; j < hi; j++)
     {
-        void* base_i = ((char*)base) + i * size;
         void* base_j = ((char*)base) + j * size;
         if (compar(base_j, pivot, arg) < 0)
         {
-            memcpy(tmp, base_i, size);
-            memcpy(base_i, base_j, size);
-            memcpy(base_j, tmp, size);
+            if (i != j) {
+                void* base_i = ((char*)base) + i * size;
+                memcpy(tmp, base_i, size);
+                memcpy(base_i, base_j, size);
+                memcpy(base_j, tmp, size);
+            }
             i++;
         }
     }
-    void* base_i = ((char *)base) + i * size;
-    void* base_hi = ((char *)base) + hi * size;
-    memcpy(tmp, base_i, size);
-    memcpy(base_i, base_hi, size);
-    memcpy(base_hi, tmp, size);
+    if (i != hi) {
+        void* base_i = ((char*)base) + i * size;
+        memcpy(tmp, base_i, size);
+        memcpy(base_i, base_hi, size);
+        memcpy(base_hi, tmp, size);
+    }
     return i;
 }
 
 static void qsort_r_helper(void* base, size_t size, __compar_d_fn_t compar, void* arg, ssize_t lo, ssize_t hi)
 {
-    if (lo < hi)
+    while (lo < hi)
     {
-        size_t p = qsort_r_partition(base, size, compar, arg, lo, hi);
-        qsort_r_helper(base, size, compar, arg, lo, p - 1);
-        qsort_r_helper(base, size, compar, arg, p + 1, hi);
+        ssize_t p = (ssize_t)qsort_r_partition(base, size, compar, arg, (size_t)lo, (size_t)hi);
+        if (p - lo < hi - p) {
+            qsort_r_helper(base, size, compar, arg, lo, p - 1);
+            lo = p + 1;
+        } else {
+            qsort_r_helper(base, size, compar, arg, p + 1, hi);
+            hi = p - 1;
+        }
     }
 }
 
 static void qsort_r(void* base, size_t nmemb, size_t size, __compar_d_fn_t compar, void* arg)
 {
-    return qsort_r_helper(base, size, compar, arg, 0, nmemb - 1);
+    if (nmemb <= 1 || size == 0)
+        return;
+    qsort_r_helper(base, size, compar, arg, 0, (ssize_t)(nmemb - 1));
 }
 #endif
 
