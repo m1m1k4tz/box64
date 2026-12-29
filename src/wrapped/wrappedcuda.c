@@ -37,7 +37,7 @@ static void cuda_wrapper_resolver(x64emu_t* emu, const char* name, void** pfn, i
     if(*pfn) {
         // try to find the right wrapper, first get the real name of the function if possible
         Dl_info infos = {0};
-        if(!dladdr(*pfn, &infos)) {
+        if(dladdr(*pfn, &infos)) {
             //is there a name we can use?
             if(infos.dli_sname && infos.dli_saddr==*pfn) {
                 //we have a name!
@@ -71,12 +71,35 @@ static void cuda_wrapper_resolver(x64emu_t* emu, const char* name, void** pfn, i
     GO(0)   \
     GO(1)   \
     GO(2)   \
-    GO(3)
+    GO(3)   \
+    GO(4)   \
+    GO(5)   \
+    GO(6)   \
+    GO(7)   \
+    GO(8)   \
+    GO(9)   \
+    GO(10)  \
+    GO(11)  \
+    GO(12)  \
+    GO(13)  \
+    GO(14)  \
+    GO(15)
 
 typedef struct my_CUDA_HOST_NODE_PARAMS_v1_s {
     void* f;
     void* data;
 } my_CUDA_HOST_NODE_PARAMS_v1_t;
+
+#define MY_CU_GRAPH_NODE_TYPE_HOST 4
+typedef struct my_CUgraphNodeParams_s {
+    uint32_t type;
+    int32_t reserved0[3];
+    union {
+        my_CUDA_HOST_NODE_PARAMS_v1_t host;
+        int64_t reserved1[29];
+    };
+    int64_t reserved2;
+} my_CUgraphNodeParams_t;
 
 // CUstreamCallback
 #define GO(A)   \
@@ -154,6 +177,28 @@ static void* reverse_CuHostFn_Fct(void* fct)
     #undef GO
     return (void*)AddBridge(my_lib->w.bridge, vFp, fct, 0, NULL);
 }
+// CUoccupancyB2DSize
+#define GO(A)   \
+static uintptr_t my_CUoccupancyB2DSize_fct_##A = 0;                     \
+static size_t my_CUoccupancyB2DSize_##A(int a)                          \
+{                                                                       \
+    return (size_t)RunFunctionFmt(my_CUoccupancyB2DSize_fct_##A, "i", a); \
+}
+SUPER()
+#undef GO
+static void* find_CUoccupancyB2DSize_Fct(void* fct)
+{
+    if(!fct) return NULL;
+    if(GetNativeFnc((uintptr_t)fct))  return GetNativeFnc((uintptr_t)fct);
+    #define GO(A) if(my_CUoccupancyB2DSize_fct_##A == (uintptr_t)fct) return my_CUoccupancyB2DSize_##A;
+    SUPER()
+    #undef GO
+    #define GO(A) if(my_CUoccupancyB2DSize_fct_##A == 0) {my_CUoccupancyB2DSize_fct_##A = (uintptr_t)fct; return my_CUoccupancyB2DSize_##A; }
+    SUPER()
+    #undef GO
+    printf_log(LOG_NONE, "Warning, no more slot for cuda CUoccupancyB2DSize callback\n");
+    return NULL;
+}
 
 #undef SUPER
 
@@ -175,6 +220,46 @@ EXPORT uint32_t my_cuGraphAddHostNode(x64emu_t* emu, void* node, void* graph, vo
         param_.data = param->data;
     }
     return my->cuGraphAddHostNode(node, graph, dep, dep_sz, param?(&param_):NULL);
+}
+
+EXPORT uint32_t my_cuGraphAddNode(x64emu_t* emu, void* node, void* graph, void* dep, size_t dep_sz, my_CUgraphNodeParams_t* param)
+{
+    if(param && param->type == MY_CU_GRAPH_NODE_TYPE_HOST) {
+        my_CUgraphNodeParams_t param_ = *param;
+        param_.host.f = find_CuHostFn_Fct(param->host.f);
+        return my->cuGraphAddNode(node, graph, dep, dep_sz, &param_);
+    }
+    return my->cuGraphAddNode(node, graph, dep, dep_sz, param);
+}
+
+EXPORT uint32_t my_cuGraphAddNode_v2(x64emu_t* emu, void* node, void* graph, void* dep, void* dep_data, size_t dep_sz, my_CUgraphNodeParams_t* param)
+{
+    if(param && param->type == MY_CU_GRAPH_NODE_TYPE_HOST) {
+        my_CUgraphNodeParams_t param_ = *param;
+        param_.host.f = find_CuHostFn_Fct(param->host.f);
+        return my->cuGraphAddNode_v2(node, graph, dep, dep_data, dep_sz, &param_);
+    }
+    return my->cuGraphAddNode_v2(node, graph, dep, dep_data, dep_sz, param);
+}
+
+EXPORT uint32_t my_cuGraphNodeSetParams(x64emu_t* emu, void* node, my_CUgraphNodeParams_t* param)
+{
+    if(param && param->type == MY_CU_GRAPH_NODE_TYPE_HOST) {
+        my_CUgraphNodeParams_t param_ = *param;
+        param_.host.f = find_CuHostFn_Fct(param->host.f);
+        return my->cuGraphNodeSetParams(node, &param_);
+    }
+    return my->cuGraphNodeSetParams(node, param);
+}
+
+EXPORT uint32_t my_cuGraphExecNodeSetParams(x64emu_t* emu, void* g, void* node, my_CUgraphNodeParams_t* param)
+{
+    if(param && param->type == MY_CU_GRAPH_NODE_TYPE_HOST) {
+        my_CUgraphNodeParams_t param_ = *param;
+        param_.host.f = find_CuHostFn_Fct(param->host.f);
+        return my->cuGraphExecNodeSetParams(g, node, &param_);
+    }
+    return my->cuGraphExecNodeSetParams(g, node, param);
 }
 
 EXPORT uint32_t my_cuLaunchHostFunc(x64emu_t* emu, void* h, void* f, void* data)
@@ -219,6 +304,16 @@ EXPORT uint32_t my_cuUserObjectCreate(x64emu_t* emu, void* obj, void* ptr, void*
     return my->cuUserObjectCreate(obj, ptr, find_CuHostFn_Fct(d), ref, flags);
 }
 
+EXPORT uint32_t my_cuOccupancyMaxPotentialBlockSize(x64emu_t* emu, void* minGridSize, void* blockSize, void* func, void* blockSizeToDynamicSMemSize, size_t dynamicSMemSize, int blockSizeLimit)
+{
+    return my->cuOccupancyMaxPotentialBlockSize(minGridSize, blockSize, func, find_CUoccupancyB2DSize_Fct(blockSizeToDynamicSMemSize), dynamicSMemSize, blockSizeLimit);
+}
+
+EXPORT uint32_t my_cuOccupancyMaxPotentialBlockSizeWithFlags(x64emu_t* emu, void* minGridSize, void* blockSize, void* func, void* blockSizeToDynamicSMemSize, size_t dynamicSMemSize, int blockSizeLimit, uint32_t flags)
+{
+    return my->cuOccupancyMaxPotentialBlockSizeWithFlags(minGridSize, blockSize, func, find_CUoccupancyB2DSize_Fct(blockSizeToDynamicSMemSize), dynamicSMemSize, blockSizeLimit, flags);
+}
+
 static void* resolveSymbol(x64emu_t* emu, void* symbol, const char* rname, const char* name, int version)
 {
     // get wrapper
@@ -231,21 +326,18 @@ static void* resolveSymbol(x64emu_t* emu, void* symbol, const char* rname, const
     }
     s = &kh_value(emu->context->cudawrappers, k);
 
-    if(!s->resolved) {
-        khint_t k = kh_get(symbolmap, emu->context->cudawrappers, rname);
-        const char* constname = kh_key(emu->context->cudawrappers, k);
-        s->addr = AddCheckBridge(emu->context->system, s->w, symbol, 0, constname);
-        s->resolved = 1;
-    }
+    const char* constname = kh_key(emu->context->cudawrappers, k);
+    s->addr = AddCheckBridge(emu->context->system, s->w, symbol, 0, constname);
+    s->resolved = 1;
     void* ret = (void*)s->addr;
     printf_dlsym_prefix(0, LOG_DEBUG, "%p (%p)\n", ret, symbol);
     return ret;
 }
 
-EXPORT uint32_t my_cuGetProcAddress(x64emu_t* emu, char* name, void** pfn, int cudaVersion, uint64_t flags, void* status)
+EXPORT uint32_t my_cuGetProcAddress(x64emu_t* emu, char* name, void** pfn, int cudaVersion, uint64_t flags)
 {
-    printf_dlsym(LOG_DEBUG, "Calling cuGetProcAddress(%s, %p, %i, %llx, %p) ", name, pfn, cudaVersion, flags, status);
-    uint32_t ret = my->cuGetProcAddress(name, pfn, cudaVersion, flags, status);
+    printf_dlsym(LOG_DEBUG, "Calling cuGetProcAddress(%s, %p, %i, %llx) ", name, pfn, cudaVersion, flags);
+    uint32_t ret = my->cuGetProcAddress(name, pfn, cudaVersion, flags);
     cuda_wrapper_resolver(emu, name, pfn, cudaVersion);
     return ret;
 }

@@ -14,24 +14,34 @@
 
 typedef uint32_t (*uFpp_t)(void*, void*);
 typedef uint32_t (*uFppp_t)(void*, void*, void*);
+typedef uint32_t (*uFppiU_t)(void*, void*, int32_t, uint64_t);
 typedef uint32_t (*uFpppu_t)(void*, void*, void*, uint32_t);
 typedef uint32_t (*uFpppp_t)(void*, void*, void*, void*);
 typedef uint32_t (*uFppiUp_t)(void*, void*, int32_t, uint64_t, void*);
 typedef uint32_t (*uFpppuu_t)(void*, void*, void*, uint32_t, uint32_t);
 typedef uint32_t (*uFpppLp_t)(void*, void*, void*, uintptr_t, void*);
+typedef uint32_t (*uFppppLi_t)(void*, void*, void*, void*, uintptr_t, int32_t);
+typedef uint32_t (*uFppppLp_t)(void*, void*, void*, void*, uintptr_t, void*);
+typedef uint32_t (*uFppppLiu_t)(void*, void*, void*, void*, uintptr_t, int32_t, uint32_t);
 
 #define SUPER() ADDED_FUNCTIONS() \
 	GO(cuGraphHostNodeGetParams, uFpp_t) \
 	GO(cuGraphHostNodeSetParams, uFpp_t) \
+	GO(cuGraphNodeSetParams, uFpp_t) \
 	GO(cuGraphExecHostNodeSetParams, uFppp_t) \
+	GO(cuGraphExecNodeSetParams, uFppp_t) \
 	GO(cuLaunchHostFunc, uFppp_t) \
 	GO(cuLaunchHostFunc_ptsz, uFppp_t) \
+	GO(cuGetProcAddress, uFppiU_t) \
 	GO(cuStreamAddCallback, uFpppu_t) \
 	GO(cuStreamAddCallback_ptsz, uFpppu_t) \
 	GO(cuDeviceRegisterAsyncNotification, uFpppp_t) \
-	GO(cuGetProcAddress, uFppiUp_t) \
 	GO(cuGetProcAddress_v2, uFppiUp_t) \
 	GO(cuUserObjectCreate, uFpppuu_t) \
-	GO(cuGraphAddHostNode, uFpppLp_t)
+	GO(cuGraphAddHostNode, uFpppLp_t) \
+	GO(cuGraphAddNode, uFpppLp_t) \
+	GO(cuOccupancyMaxPotentialBlockSize, uFppppLi_t) \
+	GO(cuGraphAddNode_v2, uFppppLp_t) \
+	GO(cuOccupancyMaxPotentialBlockSizeWithFlags, uFppppLiu_t)
 
 #endif // __wrappedcudaTYPES_H_
