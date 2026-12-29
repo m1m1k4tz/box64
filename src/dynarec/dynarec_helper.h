@@ -22,11 +22,13 @@
  *    - Scalar operations (c1)
  *    - SIMD operations (c2)
  * 4. After every third guest memory store in a SEQ (d)
+ * 5. Before guest memory reads (e)
  *
  * STRONGMEM levels (coarse-grained):
  * 1: Includes a1, b1, c1
  * 2: Includes LEVEL1, plus a2, b2, c2
- * 3: Includes LEVEL2, plus d
+ * 3: Includes LEVEL2, plus d, e
+ * 4: Mimic QEMU's strong memory model (barrier on every read and write)
  */
 
 #define STRONGMEM_SIMD_WRITE 2 // The level of SIMD memory writes will be tracked
@@ -79,11 +81,13 @@
 #define SMEND()                                                                                \
     do {                                                                                       \
         /* If there is any guest memory write, which is a SEQ, then compute the last_write. */ \
-        if (dyn->smwrite && (STRONGMEM_LEVEL() >= STRONGMEM_LAST_WRITE)) {                     \
-            int i = ninst;                                                                     \
+        if (dyn->smwrite) {                                                                    \
+            int i = (ninst < dyn->size) ? ninst : (dyn->size - 1);                             \
             while (i >= 0 && !dyn->insts[i].will_write)                                        \
                 --i;                                                                           \
-            if (i >= 0) { dyn->insts[i].last_write = 1; }                                      \
+            if (i >= 0 && dyn->insts[i].x64.strongmem >= STRONGMEM_LAST_WRITE) {               \
+                dyn->insts[i].last_write = 1;                                                  \
+            }                                                                                  \
         }                                                                                      \
         dyn->smwrite = 0;                                                                      \
     } while (0)
@@ -131,11 +135,11 @@
     } while (0)
 
 // An opcode reads guest memory, this need to be put before the LOAD instruction manually.
-#define SMREAD()                                   \
-    do {                                           \
-        if (STRONGMEM_LEVEL() >= STRONGMEM_QEMU) { \
-            DMB_ISHLD();                           \
-        }                                          \
+#define SMREAD()                                        \
+    do {                                                \
+        if (STRONGMEM_LEVEL() >= STRONGMEM_SEQ_WRITE) { \
+            DMB_ISHLD();                                \
+        }                                               \
     } while (0)
 
 // Similar to SMREAD, but checks lock.
@@ -177,16 +181,14 @@
     } while (0)
 
 // Will be put at the end of the SEQ
-#define SMEND()                                                         \
-    do {                                                                \
-        if (STRONGMEM_LEVEL()) {                                        \
-            /* It's a SEQ, put a barrier here. */                       \
-            if (dyn->smwrite) {                                         \
-                /* Check if the next instruction has a end loop mark */ \
-                DMB_ISHST();                                            \
-            }                                                           \
-        }                                                               \
-        dyn->smwrite = 0;                                               \
+#define SMEND()                                                     \
+    do {                                                            \
+        if (dyn->smwrite) {                                         \
+            /* It's a SEQ, put a barrier here. */                   \
+            /* Check if the next instruction has a end loop mark */ \
+            DMB_ISHST();                                            \
+        }                                                           \
+        dyn->smwrite = 0;                                           \
     } while (0)
 
 // The barrier.
