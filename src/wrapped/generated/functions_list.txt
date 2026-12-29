@@ -43,6 +43,7 @@
 #() IFv
 #() IFi
 #() IFI
+#() IFU
 #() IFf
 #() IFd
 #() IFD
@@ -169,6 +170,7 @@
 #() vFul
 #() vFuL
 #() vFup
+#() vFUI
 #() vFUu
 #() vFfC
 #() vFff
@@ -260,6 +262,7 @@
 #() IFip
 #() IFII
 #() IFuu
+#() IFUI
 #() IFpi
 #() IFpu
 #() IFpd
@@ -285,12 +288,15 @@
 #() uFiu
 #() uFip
 #() uFiS
+#() uFWp
 #() uFui
 #() uFuu
+#() uFuU
 #() uFuL
 #() uFup
 #() uFuS
 #() uFUi
+#() uFUu
 #() uFUL
 #() uFUp
 #() uFpw
@@ -720,6 +726,7 @@
 #() IFIII
 #() IFIUU
 #() IFupI
+#() IFUII
 #() IFUUU
 #() IFpIi
 #() IFpIu
@@ -748,6 +755,7 @@
 #() uFuCC
 #() uFuWi
 #() uFuuu
+#() uFuuU
 #() uFuup
 #() uFufp
 #() uFupu
@@ -758,16 +766,23 @@
 #() uFUCL
 #() uFUWL
 #() uFUuL
+#() uFUup
 #() uFUUL
+#() uFUUp
+#() uFULp
 #() uFUpL
+#() uFUpp
 #() uFpii
 #() uFpiu
 #() uFpif
+#() uFpiL
 #() uFpip
 #() uFpCi
+#() uFpCL
 #() uFpWi
 #() uFpWu
 #() uFpWf
+#() uFpWL
 #() uFpWp
 #() uFpui
 #() uFpuW
@@ -1452,9 +1467,17 @@
 #() uFiipp
 #() uFifff
 #() uFippp
+#() uFIupp
+#() uFWWWp
+#() uFWWLp
+#() uFWWpp
 #() uFuipi
 #() uFuuuu
+#() uFuuup
+#() uFuuUu
+#() uFuuUU
 #() uFuupp
+#() uFuUUu
 #() uFupup
 #() uFuppU
 #() uFuppd
@@ -1462,24 +1485,33 @@
 #() uFUiLL
 #() uFUCLp
 #() uFUWLp
+#() uFUuup
 #() uFUuLp
+#() uFUUup
+#() uFUUUp
 #() uFUULp
+#() uFUUpp
 #() uFULip
 #() uFULui
+#() uFULup
 #() uFULpL
 #() uFUpLL
 #() uFUpLp
+#() uFUppp
 #() uFLpUp
 #() uFLppp
 #() uFpiii
 #() uFpiiu
 #() uFpiip
 #() uFpiup
+#() uFpiLp
 #() uFpipi
 #() uFpipu
 #() uFpipL
 #() uFpipp
 #() uFpCCC
+#() uFpCLp
+#() uFpWLp
 #() uFpuii
 #() uFpuui
 #() uFpuuu
@@ -1496,6 +1528,8 @@
 #() uFpULp
 #() uFpUpp
 #() uFplup
+#() uFpLip
+#() uFpLui
 #() uFpLUL
 #() uFpLpU
 #() uFpLpL
@@ -1508,6 +1542,7 @@
 #() uFppuu
 #() uFppuU
 #() uFppup
+#() uFppUu
 #() uFppUL
 #() uFpplp
 #() uFppLi
@@ -2186,6 +2221,7 @@
 #() iFpSuif
 #() iFSppLp
 #() iFSpppi
+#() IFUuIUu
 #() IFpLIII
 #() CFppCii
 #() CFppWii
@@ -2194,8 +2230,10 @@
 #() CFppHii
 #() uFEiupp
 #() uFEippp
+#() uFEUUpp
 #() uFEpipp
 #() uFEpupp
+#() uFEppiU
 #() uFEppiV
 #() uFEppiA
 #() uFEpppu
@@ -2205,8 +2243,13 @@
 #() uFiuuuu
 #() uFiuppi
 #() uFipupp
+#() uFIupUp
+#() uFWUWWp
+#() uFWUWpp
 #() uFuiiii
+#() uFupupp
 #() uFupLpp
+#() uFUUUpp
 #() uFULCLL
 #() uFULWLL
 #() uFULuLL
@@ -2215,6 +2258,8 @@
 #() uFUpUpL
 #() uFLpppL
 #() uFpiipp
+#() uFpipiL
+#() uFpippL
 #() uFpCCCC
 #() uFpWuip
 #() uFpuuui
@@ -2228,8 +2273,13 @@
 #() uFpuppp
 #() uFpULuU
 #() uFpUppp
+#() uFpLiLL
 #() uFpLuUL
+#() uFpLupL
+#() uFpLupp
 #() uFpLLUU
+#() uFpLLpU
+#() uFpLpip
 #() uFpLpLL
 #() uFpLpLp
 #() uFppiip
@@ -2237,10 +2287,13 @@
 #() uFppiLu
 #() uFppipp
 #() uFppCCC
+#() uFppuuu
 #() uFppuup
 #() uFppupp
+#() uFppUuU
 #() uFpplip
 #() uFpplpp
+#() uFppLup
 #() uFppLLu
 #() uFppLLp
 #() uFppLpu
@@ -2249,6 +2302,7 @@
 #() uFpppip
 #() uFpppuu
 #() uFpppup
+#() uFpppLi
 #() uFpppLu
 #() uFpppLU
 #() uFpppLp
@@ -2863,13 +2917,19 @@
 #() uFuuuuuu
 #() uFupuufp
 #() uFuppppp
+#() uFUuuuUp
 #() uFULCLLp
 #() uFULWLLp
 #() uFULuLLp
 #() uFULULLU
+#() uFULpppp
 #() uFUpUpLp
+#() uFUppupp
+#() uFUppUip
 #() uFpiippp
 #() uFpiuppu
+#() uFpipiLp
+#() uFpippLp
 #() uFpWuipp
 #() uFpWuuCp
 #() uFpuippp
@@ -2881,22 +2941,26 @@
 #() uFpupupu
 #() uFpupupp
 #() uFpupppu
+#() uFpLiLLp
+#() uFpLUupU
 #() uFppiiii
 #() uFppiuup
 #() uFppiplp
 #() uFppCCCC
 #() uFppuuup
 #() uFppuupu
+#() uFppLLup
+#() uFppLLLu
 #() uFppLpLp
 #() uFppLppL
 #() uFpppupp
+#() uFpppLiu
 #() uFpppLUL
 #() uFpppLLu
+#() uFpppLpL
 #() uFpppLpp
 #() uFppppuu
-#() uFppppLi
 #() uFppppLu
-#() uFppppLp
 #() uFpppppi
 #() uFpppppp
 #() uFbippup
@@ -3334,21 +3398,26 @@
 #() uFEpiuppp
 #() uFEpuuppp
 #() uFEpppLpp
+#() uFEppppLi
+#() uFEppppLp
 #() uFEpppppp
 #() uFiiiuuuu
 #() uFuippppp
+#() uFupppUup
 #() uFpippppp
 #() uFpuuuuuu
 #() uFpuuuupp
 #() uFpuuuppp
 #() uFpuupppp
+#() uFpLpiUup
+#() uFpLpLLLu
 #() uFppiippp
 #() uFppiuppi
 #() uFppiuppp
 #() uFppuiupu
 #() uFppuuuup
 #() uFpppLLpu
-#() uFppppLiu
+#() uFppppLLu
 #() uFppppppu
 #() uFppppppp
 #() UFbCCuwwu
@@ -3547,6 +3616,7 @@
 #() vFpppuulll
 #() vFpppLpppp
 #() vFppppiiii
+#() vFpppppiii
 #() vFpppppuuu
 #() vFppppppui
 #() vFppppppLL
@@ -3643,17 +3713,25 @@
 #() uFEpuuuppp
 #() uFEppupppp
 #() uFEpppuppp
+#() uFEppppLiu
 #() uFEppppppp
 #() uFuipppppp
 #() uFuupuuiuf
 #() uFulpppppp
+#() uFupiupppp
 #() uFpuupupuu
 #() uFpupuuuCp
 #() uFpupLpupp
+#() uFpUpULupU
+#() uFpLLpLLLu
+#() uFpLpLLLup
+#() uFpLpLLLLu
+#() uFpLpLLLpu
 #() uFppipuupp
 #() uFppuuuupp
 #() uFppuuuppu
 #() uFppupippp
+#() uFpppLppLu
 #() uFpppLppLp
 #() uFppppuppu
 #() uFpppppupp
@@ -3857,14 +3935,19 @@
 #() iFppppppppu
 #() iFppppppppp
 #() uFEipuppppp
+#() uFEUuuppuup
 #() uFEppuipppp
 #() uFEpppufppp
 #() uFuulpiuiuf
 #() uFpuupuppuu
 #() uFpLiipLLLp
+#() uFpLLpLLLup
+#() uFpLLpLLLpu
+#() uFpLpLLLLup
 #() uFppupipppp
 #() uFppLpLuppp
 #() uFpppupippp
+#() uFpppLppLLu
 #() uFppppppppp
 #() uFbupuuuuup
 #() UFbCCCuwwup
@@ -4363,8 +4446,21 @@
 #() iFEpuvvppp -> iFEpuppp
 wrappedalure:
 wrappedalut:
-wrappedandroidshmem:
-wrappedandroidsupport:
+wrappedamdhip64:
+- uFpp:
+  - hipGraphHostNodeGetParams
+  - hipGraphHostNodeSetParams
+- uFppp:
+  - hipGraphExecHostNodeSetParams
+  - hipLaunchHostFunc
+  - hipLaunchHostFunc_spt
+- uFpppu:
+  - hipStreamAddCallback
+  - hipStreamAddCallback_spt
+- uFpppuu:
+  - hipUserObjectCreate
+- uFpppLp:
+  - hipGraphAddHostNode
 wrappedanl:
 wrappedatk:
 - vFp:
@@ -4600,22 +4696,45 @@ wrappedcuda:
 - uFpp:
   - cuGraphHostNodeGetParams
   - cuGraphHostNodeSetParams
+  - cuGraphNodeSetParams
 - uFppp:
   - cuGraphExecHostNodeSetParams
+  - cuGraphExecNodeSetParams
   - cuLaunchHostFunc
   - cuLaunchHostFunc_ptsz
+- uFppiU:
+  - cuGetProcAddress
 - uFpppu:
   - cuStreamAddCallback
   - cuStreamAddCallback_ptsz
 - uFpppp:
   - cuDeviceRegisterAsyncNotification
 - uFppiUp:
-  - cuGetProcAddress
   - cuGetProcAddress_v2
 - uFpppuu:
   - cuUserObjectCreate
 - uFpppLp:
   - cuGraphAddHostNode
+  - cuGraphAddNode
+- uFppppLi:
+  - cuOccupancyMaxPotentialBlockSize
+- uFppppLp:
+  - cuGraphAddNode_v2
+- uFppppLiu:
+  - cuOccupancyMaxPotentialBlockSizeWithFlags
+wrappedcudart:
+- uFpp:
+  - cudaGraphHostNodeGetParams
+  - cudaGraphHostNodeSetParams
+- uFppp:
+  - cudaGraphExecHostNodeSetParams
+  - cudaLaunchHostFunc
+- uFpppu:
+  - cudaStreamAddCallback
+- uFpppuu:
+  - cudaUserObjectCreate
+- uFpppLp:
+  - cudaGraphAddHostNode
 wrappedcurl:
 - iFpup:
   - curl_multi_setopt
@@ -5578,7 +5697,23 @@ wrappedgtkx112:
 - pFpipppppppi:
   - gtk_toolbar_insert_element
 wrappedharfbuzzsubset:
-wrappediconv:
+wrappedhsaruntime64:
+- uFpp:
+  - hsa_amd_async_function
+  - hsa_iterate_agents
+- uFUpp:
+  - hsa_agent_iterate_caches
+  - hsa_agent_iterate_isas
+  - hsa_agent_iterate_regions
+  - hsa_amd_agent_iterate_memory_pools
+  - hsa_code_object_iterate_symbols
+  - hsa_executable_iterate_program_symbols
+  - hsa_executable_iterate_symbols
+  - hsa_isa_iterate_wavefronts
+- uFUUpp:
+  - hsa_executable_iterate_agent_symbols
+- uFUuuppuup:
+  - hsa_queue_create
 wrappedicui18n64:
 wrappedicui18n66:
 wrappedicui18n67:
@@ -7390,6 +7525,7 @@ wrappedpulsemainloopglib:
 - pFp:
   - pa_glib_mainloop_get_api
 wrappedpulsesimple:
+wrappedrocmsmi64:
 wrappedsdl1:
 - vFp:
   - SDL_KillThread
@@ -7825,7 +7961,6 @@ wrappedtcmallocminimal:
 - pFpLiiil:
   - mmap
   - mmap64
-wrappedtermuxexec:
 wrappedudev0:
 wrappedudev1:
 - vFpp:

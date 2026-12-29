@@ -94,6 +94,7 @@ typedef int32_t (*iFb_t)(void*);
 typedef int64_t (*IFv_t)(void);
 typedef int64_t (*IFi_t)(int32_t);
 typedef int64_t (*IFI_t)(int64_t);
+typedef int64_t (*IFU_t)(uint64_t);
 typedef int64_t (*IFf_t)(float);
 typedef int64_t (*IFd_t)(double);
 typedef int64_t (*IFp_t)(void*);
@@ -215,6 +216,7 @@ typedef void (*vFud_t)(uint32_t, double);
 typedef void (*vFul_t)(uint32_t, intptr_t);
 typedef void (*vFuL_t)(uint32_t, uintptr_t);
 typedef void (*vFup_t)(uint32_t, void*);
+typedef void (*vFUI_t)(uint64_t, int64_t);
 typedef void (*vFUu_t)(uint64_t, uint32_t);
 typedef void (*vFfC_t)(float, uint8_t);
 typedef void (*vFff_t)(float, float);
@@ -305,6 +307,7 @@ typedef int64_t (*IFEp_t)(x64emu_t*, void*);
 typedef int64_t (*IFip_t)(int32_t, void*);
 typedef int64_t (*IFII_t)(int64_t, int64_t);
 typedef int64_t (*IFuu_t)(uint32_t, uint32_t);
+typedef int64_t (*IFUI_t)(uint64_t, int64_t);
 typedef int64_t (*IFpi_t)(void*, int32_t);
 typedef int64_t (*IFpu_t)(void*, uint32_t);
 typedef int64_t (*IFpd_t)(void*, double);
@@ -330,12 +333,15 @@ typedef uint32_t (*uFii_t)(int32_t, int32_t);
 typedef uint32_t (*uFiu_t)(int32_t, uint32_t);
 typedef uint32_t (*uFip_t)(int32_t, void*);
 typedef uint32_t (*uFiS_t)(int32_t, void*);
+typedef uint32_t (*uFWp_t)(uint16_t, void*);
 typedef uint32_t (*uFui_t)(uint32_t, int32_t);
 typedef uint32_t (*uFuu_t)(uint32_t, uint32_t);
+typedef uint32_t (*uFuU_t)(uint32_t, uint64_t);
 typedef uint32_t (*uFuL_t)(uint32_t, uintptr_t);
 typedef uint32_t (*uFup_t)(uint32_t, void*);
 typedef uint32_t (*uFuS_t)(uint32_t, void*);
 typedef uint32_t (*uFUi_t)(uint64_t, int32_t);
+typedef uint32_t (*uFUu_t)(uint64_t, uint32_t);
 typedef uint32_t (*uFUL_t)(uint64_t, uintptr_t);
 typedef uint32_t (*uFUp_t)(uint64_t, void*);
 typedef uint32_t (*uFpw_t)(void*, int16_t);
@@ -756,6 +762,7 @@ typedef int64_t (*IFiIi_t)(int32_t, int64_t, int32_t);
 typedef int64_t (*IFIII_t)(int64_t, int64_t, int64_t);
 typedef int64_t (*IFIUU_t)(int64_t, uint64_t, uint64_t);
 typedef int64_t (*IFupI_t)(uint32_t, void*, int64_t);
+typedef int64_t (*IFUII_t)(uint64_t, int64_t, int64_t);
 typedef int64_t (*IFUUU_t)(uint64_t, uint64_t, uint64_t);
 typedef int64_t (*IFpIi_t)(void*, int64_t, int32_t);
 typedef int64_t (*IFpIu_t)(void*, int64_t, uint32_t);
@@ -784,6 +791,7 @@ typedef uint32_t (*uFuip_t)(uint32_t, int32_t, void*);
 typedef uint32_t (*uFuCC_t)(uint32_t, uint8_t, uint8_t);
 typedef uint32_t (*uFuWi_t)(uint32_t, uint16_t, int32_t);
 typedef uint32_t (*uFuuu_t)(uint32_t, uint32_t, uint32_t);
+typedef uint32_t (*uFuuU_t)(uint32_t, uint32_t, uint64_t);
 typedef uint32_t (*uFuup_t)(uint32_t, uint32_t, void*);
 typedef uint32_t (*uFufp_t)(uint32_t, float, void*);
 typedef uint32_t (*uFupu_t)(uint32_t, void*, uint32_t);
@@ -794,16 +802,23 @@ typedef uint32_t (*uFuNN_t)(uint32_t, ...);
 typedef uint32_t (*uFUCL_t)(uint64_t, uint8_t, uintptr_t);
 typedef uint32_t (*uFUWL_t)(uint64_t, uint16_t, uintptr_t);
 typedef uint32_t (*uFUuL_t)(uint64_t, uint32_t, uintptr_t);
+typedef uint32_t (*uFUup_t)(uint64_t, uint32_t, void*);
 typedef uint32_t (*uFUUL_t)(uint64_t, uint64_t, uintptr_t);
+typedef uint32_t (*uFUUp_t)(uint64_t, uint64_t, void*);
+typedef uint32_t (*uFULp_t)(uint64_t, uintptr_t, void*);
 typedef uint32_t (*uFUpL_t)(uint64_t, void*, uintptr_t);
+typedef uint32_t (*uFUpp_t)(uint64_t, void*, void*);
 typedef uint32_t (*uFpii_t)(void*, int32_t, int32_t);
 typedef uint32_t (*uFpiu_t)(void*, int32_t, uint32_t);
 typedef uint32_t (*uFpif_t)(void*, int32_t, float);
+typedef uint32_t (*uFpiL_t)(void*, int32_t, uintptr_t);
 typedef uint32_t (*uFpip_t)(void*, int32_t, void*);
 typedef uint32_t (*uFpCi_t)(void*, uint8_t, int32_t);
+typedef uint32_t (*uFpCL_t)(void*, uint8_t, uintptr_t);
 typedef uint32_t (*uFpWi_t)(void*, uint16_t, int32_t);
 typedef uint32_t (*uFpWu_t)(void*, uint16_t, uint32_t);
 typedef uint32_t (*uFpWf_t)(void*, uint16_t, float);
+typedef uint32_t (*uFpWL_t)(void*, uint16_t, uintptr_t);
 typedef uint32_t (*uFpWp_t)(void*, uint16_t, void*);
 typedef uint32_t (*uFpui_t)(void*, uint32_t, int32_t);
 typedef uint32_t (*uFpuW_t)(void*, uint32_t, uint16_t);
@@ -1483,9 +1498,17 @@ typedef uint32_t (*uFiiuu_t)(int32_t, int32_t, uint32_t, uint32_t);
 typedef uint32_t (*uFiipp_t)(int32_t, int32_t, void*, void*);
 typedef uint32_t (*uFifff_t)(int32_t, float, float, float);
 typedef uint32_t (*uFippp_t)(int32_t, void*, void*, void*);
+typedef uint32_t (*uFIupp_t)(int64_t, uint32_t, void*, void*);
+typedef uint32_t (*uFWWWp_t)(uint16_t, uint16_t, uint16_t, void*);
+typedef uint32_t (*uFWWLp_t)(uint16_t, uint16_t, uintptr_t, void*);
+typedef uint32_t (*uFWWpp_t)(uint16_t, uint16_t, void*, void*);
 typedef uint32_t (*uFuipi_t)(uint32_t, int32_t, void*, int32_t);
 typedef uint32_t (*uFuuuu_t)(uint32_t, uint32_t, uint32_t, uint32_t);
+typedef uint32_t (*uFuuup_t)(uint32_t, uint32_t, uint32_t, void*);
+typedef uint32_t (*uFuuUu_t)(uint32_t, uint32_t, uint64_t, uint32_t);
+typedef uint32_t (*uFuuUU_t)(uint32_t, uint32_t, uint64_t, uint64_t);
 typedef uint32_t (*uFuupp_t)(uint32_t, uint32_t, void*, void*);
+typedef uint32_t (*uFuUUu_t)(uint32_t, uint64_t, uint64_t, uint32_t);
 typedef uint32_t (*uFupup_t)(uint32_t, void*, uint32_t, void*);
 typedef uint32_t (*uFuppU_t)(uint32_t, void*, void*, uint64_t);
 typedef uint32_t (*uFuppd_t)(uint32_t, void*, void*, double);
@@ -1493,24 +1516,33 @@ typedef uint32_t (*uFuppp_t)(uint32_t, void*, void*, void*);
 typedef uint32_t (*uFUiLL_t)(uint64_t, int32_t, uintptr_t, uintptr_t);
 typedef uint32_t (*uFUCLp_t)(uint64_t, uint8_t, uintptr_t, void*);
 typedef uint32_t (*uFUWLp_t)(uint64_t, uint16_t, uintptr_t, void*);
+typedef uint32_t (*uFUuup_t)(uint64_t, uint32_t, uint32_t, void*);
 typedef uint32_t (*uFUuLp_t)(uint64_t, uint32_t, uintptr_t, void*);
+typedef uint32_t (*uFUUup_t)(uint64_t, uint64_t, uint32_t, void*);
+typedef uint32_t (*uFUUUp_t)(uint64_t, uint64_t, uint64_t, void*);
 typedef uint32_t (*uFUULp_t)(uint64_t, uint64_t, uintptr_t, void*);
+typedef uint32_t (*uFUUpp_t)(uint64_t, uint64_t, void*, void*);
 typedef uint32_t (*uFULip_t)(uint64_t, uintptr_t, int32_t, void*);
 typedef uint32_t (*uFULui_t)(uint64_t, uintptr_t, uint32_t, int32_t);
+typedef uint32_t (*uFULup_t)(uint64_t, uintptr_t, uint32_t, void*);
 typedef uint32_t (*uFULpL_t)(uint64_t, uintptr_t, void*, uintptr_t);
 typedef uint32_t (*uFUpLL_t)(uint64_t, void*, uintptr_t, uintptr_t);
 typedef uint32_t (*uFUpLp_t)(uint64_t, void*, uintptr_t, void*);
+typedef uint32_t (*uFUppp_t)(uint64_t, void*, void*, void*);
 typedef uint32_t (*uFLpUp_t)(uintptr_t, void*, uint64_t, void*);
 typedef uint32_t (*uFLppp_t)(uintptr_t, void*, void*, void*);
 typedef uint32_t (*uFpiii_t)(void*, int32_t, int32_t, int32_t);
 typedef uint32_t (*uFpiiu_t)(void*, int32_t, int32_t, uint32_t);
 typedef uint32_t (*uFpiip_t)(void*, int32_t, int32_t, void*);
 typedef uint32_t (*uFpiup_t)(void*, int32_t, uint32_t, void*);
+typedef uint32_t (*uFpiLp_t)(void*, int32_t, uintptr_t, void*);
 typedef uint32_t (*uFpipi_t)(void*, int32_t, void*, int32_t);
 typedef uint32_t (*uFpipu_t)(void*, int32_t, void*, uint32_t);
 typedef uint32_t (*uFpipL_t)(void*, int32_t, void*, uintptr_t);
 typedef uint32_t (*uFpipp_t)(void*, int32_t, void*, void*);
 typedef uint32_t (*uFpCCC_t)(void*, uint8_t, uint8_t, uint8_t);
+typedef uint32_t (*uFpCLp_t)(void*, uint8_t, uintptr_t, void*);
+typedef uint32_t (*uFpWLp_t)(void*, uint16_t, uintptr_t, void*);
 typedef uint32_t (*uFpuii_t)(void*, uint32_t, int32_t, int32_t);
 typedef uint32_t (*uFpuui_t)(void*, uint32_t, uint32_t, int32_t);
 typedef uint32_t (*uFpuuu_t)(void*, uint32_t, uint32_t, uint32_t);
@@ -1527,6 +1559,8 @@ typedef uint32_t (*uFpULu_t)(void*, uint64_t, uintptr_t, uint32_t);
 typedef uint32_t (*uFpULp_t)(void*, uint64_t, uintptr_t, void*);
 typedef uint32_t (*uFpUpp_t)(void*, uint64_t, void*, void*);
 typedef uint32_t (*uFplup_t)(void*, intptr_t, uint32_t, void*);
+typedef uint32_t (*uFpLip_t)(void*, uintptr_t, int32_t, void*);
+typedef uint32_t (*uFpLui_t)(void*, uintptr_t, uint32_t, int32_t);
 typedef uint32_t (*uFpLUL_t)(void*, uintptr_t, uint64_t, uintptr_t);
 typedef uint32_t (*uFpLpU_t)(void*, uintptr_t, void*, uint64_t);
 typedef uint32_t (*uFpLpL_t)(void*, uintptr_t, void*, uintptr_t);
@@ -1539,6 +1573,7 @@ typedef uint32_t (*uFppui_t)(void*, void*, uint32_t, int32_t);
 typedef uint32_t (*uFppuu_t)(void*, void*, uint32_t, uint32_t);
 typedef uint32_t (*uFppuU_t)(void*, void*, uint32_t, uint64_t);
 typedef uint32_t (*uFppup_t)(void*, void*, uint32_t, void*);
+typedef uint32_t (*uFppUu_t)(void*, void*, uint64_t, uint32_t);
 typedef uint32_t (*uFppUL_t)(void*, void*, uint64_t, uintptr_t);
 typedef uint32_t (*uFpplp_t)(void*, void*, intptr_t, void*);
 typedef uint32_t (*uFppLi_t)(void*, void*, uintptr_t, int32_t);
@@ -2216,6 +2251,7 @@ typedef int32_t (*iFpSipp_t)(void*, void*, int32_t, void*, void*);
 typedef int32_t (*iFpSuif_t)(void*, void*, uint32_t, int32_t, float);
 typedef int32_t (*iFSppLp_t)(void*, void*, void*, uintptr_t, void*);
 typedef int32_t (*iFSpppi_t)(void*, void*, void*, void*, int32_t);
+typedef int64_t (*IFUuIUu_t)(uint64_t, uint32_t, int64_t, uint64_t, uint32_t);
 typedef int64_t (*IFpLIII_t)(void*, uintptr_t, int64_t, int64_t, int64_t);
 typedef uint8_t (*CFppCii_t)(void*, void*, uint8_t, int32_t, int32_t);
 typedef uint8_t (*CFppWii_t)(void*, void*, uint16_t, int32_t, int32_t);
@@ -2224,8 +2260,10 @@ typedef uint8_t (*CFppUii_t)(void*, void*, uint64_t, int32_t, int32_t);
 typedef uint8_t (*CFppHii_t)(void*, void*, unsigned __int128, int32_t, int32_t);
 typedef uint32_t (*uFEiupp_t)(x64emu_t*, int32_t, uint32_t, void*, void*);
 typedef uint32_t (*uFEippp_t)(x64emu_t*, int32_t, void*, void*, void*);
+typedef uint32_t (*uFEUUpp_t)(x64emu_t*, uint64_t, uint64_t, void*, void*);
 typedef uint32_t (*uFEpipp_t)(x64emu_t*, void*, int32_t, void*, void*);
 typedef uint32_t (*uFEpupp_t)(x64emu_t*, void*, uint32_t, void*, void*);
+typedef uint32_t (*uFEppiU_t)(x64emu_t*, void*, void*, int32_t, uint64_t);
 typedef uint32_t (*uFEppiV_t)(x64emu_t*, void*, void*, int32_t, void*);
 typedef uint32_t (*uFEppiA_t)(x64emu_t*, void*, void*, int32_t, void*);
 typedef uint32_t (*uFEpppu_t)(x64emu_t*, void*, void*, void*, uint32_t);
@@ -2235,8 +2273,13 @@ typedef uint32_t (*uFiiiii_t)(int32_t, int32_t, int32_t, int32_t, int32_t);
 typedef uint32_t (*uFiuuuu_t)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*uFiuppi_t)(int32_t, uint32_t, void*, void*, int32_t);
 typedef uint32_t (*uFipupp_t)(int32_t, void*, uint32_t, void*, void*);
+typedef uint32_t (*uFIupUp_t)(int64_t, uint32_t, void*, uint64_t, void*);
+typedef uint32_t (*uFWUWWp_t)(uint16_t, uint64_t, uint16_t, uint16_t, void*);
+typedef uint32_t (*uFWUWpp_t)(uint16_t, uint64_t, uint16_t, void*, void*);
 typedef uint32_t (*uFuiiii_t)(uint32_t, int32_t, int32_t, int32_t, int32_t);
+typedef uint32_t (*uFupupp_t)(uint32_t, void*, uint32_t, void*, void*);
 typedef uint32_t (*uFupLpp_t)(uint32_t, void*, uintptr_t, void*, void*);
+typedef uint32_t (*uFUUUpp_t)(uint64_t, uint64_t, uint64_t, void*, void*);
 typedef uint32_t (*uFULCLL_t)(uint64_t, uintptr_t, uint8_t, uintptr_t, uintptr_t);
 typedef uint32_t (*uFULWLL_t)(uint64_t, uintptr_t, uint16_t, uintptr_t, uintptr_t);
 typedef uint32_t (*uFULuLL_t)(uint64_t, uintptr_t, uint32_t, uintptr_t, uintptr_t);
@@ -2245,6 +2288,8 @@ typedef uint32_t (*uFULLUU_t)(uint64_t, uintptr_t, uintptr_t, uint64_t, uint64_t
 typedef uint32_t (*uFUpUpL_t)(uint64_t, void*, uint64_t, void*, uintptr_t);
 typedef uint32_t (*uFLpppL_t)(uintptr_t, void*, void*, void*, uintptr_t);
 typedef uint32_t (*uFpiipp_t)(void*, int32_t, int32_t, void*, void*);
+typedef uint32_t (*uFpipiL_t)(void*, int32_t, void*, int32_t, uintptr_t);
+typedef uint32_t (*uFpippL_t)(void*, int32_t, void*, void*, uintptr_t);
 typedef uint32_t (*uFpCCCC_t)(void*, uint8_t, uint8_t, uint8_t, uint8_t);
 typedef uint32_t (*uFpWuip_t)(void*, uint16_t, uint32_t, int32_t, void*);
 typedef uint32_t (*uFpuuui_t)(void*, uint32_t, uint32_t, uint32_t, int32_t);
@@ -2258,8 +2303,13 @@ typedef uint32_t (*uFpupLp_t)(void*, uint32_t, void*, uintptr_t, void*);
 typedef uint32_t (*uFpuppp_t)(void*, uint32_t, void*, void*, void*);
 typedef uint32_t (*uFpULuU_t)(void*, uint64_t, uintptr_t, uint32_t, uint64_t);
 typedef uint32_t (*uFpUppp_t)(void*, uint64_t, void*, void*, void*);
+typedef uint32_t (*uFpLiLL_t)(void*, uintptr_t, int32_t, uintptr_t, uintptr_t);
 typedef uint32_t (*uFpLuUL_t)(void*, uintptr_t, uint32_t, uint64_t, uintptr_t);
+typedef uint32_t (*uFpLupL_t)(void*, uintptr_t, uint32_t, void*, uintptr_t);
+typedef uint32_t (*uFpLupp_t)(void*, uintptr_t, uint32_t, void*, void*);
 typedef uint32_t (*uFpLLUU_t)(void*, uintptr_t, uintptr_t, uint64_t, uint64_t);
+typedef uint32_t (*uFpLLpU_t)(void*, uintptr_t, uintptr_t, void*, uint64_t);
+typedef uint32_t (*uFpLpip_t)(void*, uintptr_t, void*, int32_t, void*);
 typedef uint32_t (*uFpLpLL_t)(void*, uintptr_t, void*, uintptr_t, uintptr_t);
 typedef uint32_t (*uFpLpLp_t)(void*, uintptr_t, void*, uintptr_t, void*);
 typedef uint32_t (*uFppiip_t)(void*, void*, int32_t, int32_t, void*);
@@ -2267,10 +2317,13 @@ typedef uint32_t (*uFppiui_t)(void*, void*, int32_t, uint32_t, int32_t);
 typedef uint32_t (*uFppiLu_t)(void*, void*, int32_t, uintptr_t, uint32_t);
 typedef uint32_t (*uFppipp_t)(void*, void*, int32_t, void*, void*);
 typedef uint32_t (*uFppCCC_t)(void*, void*, uint8_t, uint8_t, uint8_t);
+typedef uint32_t (*uFppuuu_t)(void*, void*, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*uFppuup_t)(void*, void*, uint32_t, uint32_t, void*);
 typedef uint32_t (*uFppupp_t)(void*, void*, uint32_t, void*, void*);
+typedef uint32_t (*uFppUuU_t)(void*, void*, uint64_t, uint32_t, uint64_t);
 typedef uint32_t (*uFpplip_t)(void*, void*, intptr_t, int32_t, void*);
 typedef uint32_t (*uFpplpp_t)(void*, void*, intptr_t, void*, void*);
+typedef uint32_t (*uFppLup_t)(void*, void*, uintptr_t, uint32_t, void*);
 typedef uint32_t (*uFppLLu_t)(void*, void*, uintptr_t, uintptr_t, uint32_t);
 typedef uint32_t (*uFppLLp_t)(void*, void*, uintptr_t, uintptr_t, void*);
 typedef uint32_t (*uFppLpu_t)(void*, void*, uintptr_t, void*, uint32_t);
@@ -2279,6 +2332,7 @@ typedef uint32_t (*uFppLpp_t)(void*, void*, uintptr_t, void*, void*);
 typedef uint32_t (*uFpppip_t)(void*, void*, void*, int32_t, void*);
 typedef uint32_t (*uFpppuu_t)(void*, void*, void*, uint32_t, uint32_t);
 typedef uint32_t (*uFpppup_t)(void*, void*, void*, uint32_t, void*);
+typedef uint32_t (*uFpppLi_t)(void*, void*, void*, uintptr_t, int32_t);
 typedef uint32_t (*uFpppLu_t)(void*, void*, void*, uintptr_t, uint32_t);
 typedef uint32_t (*uFpppLU_t)(void*, void*, void*, uintptr_t, uint64_t);
 typedef uint32_t (*uFpppLp_t)(void*, void*, void*, uintptr_t, void*);
@@ -2892,13 +2946,19 @@ typedef uint32_t (*uFipuppp_t)(int32_t, void*, uint32_t, void*, void*, void*);
 typedef uint32_t (*uFuuuuuu_t)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*uFupuufp_t)(uint32_t, void*, uint32_t, uint32_t, float, void*);
 typedef uint32_t (*uFuppppp_t)(uint32_t, void*, void*, void*, void*, void*);
+typedef uint32_t (*uFUuuuUp_t)(uint64_t, uint32_t, uint32_t, uint32_t, uint64_t, void*);
 typedef uint32_t (*uFULCLLp_t)(uint64_t, uintptr_t, uint8_t, uintptr_t, uintptr_t, void*);
 typedef uint32_t (*uFULWLLp_t)(uint64_t, uintptr_t, uint16_t, uintptr_t, uintptr_t, void*);
 typedef uint32_t (*uFULuLLp_t)(uint64_t, uintptr_t, uint32_t, uintptr_t, uintptr_t, void*);
 typedef uint32_t (*uFULULLU_t)(uint64_t, uintptr_t, uint64_t, uintptr_t, uintptr_t, uint64_t);
+typedef uint32_t (*uFULpppp_t)(uint64_t, uintptr_t, void*, void*, void*, void*);
 typedef uint32_t (*uFUpUpLp_t)(uint64_t, void*, uint64_t, void*, uintptr_t, void*);
+typedef uint32_t (*uFUppupp_t)(uint64_t, void*, void*, uint32_t, void*, void*);
+typedef uint32_t (*uFUppUip_t)(uint64_t, void*, void*, uint64_t, int32_t, void*);
 typedef uint32_t (*uFpiippp_t)(void*, int32_t, int32_t, void*, void*, void*);
 typedef uint32_t (*uFpiuppu_t)(void*, int32_t, uint32_t, void*, void*, uint32_t);
+typedef uint32_t (*uFpipiLp_t)(void*, int32_t, void*, int32_t, uintptr_t, void*);
+typedef uint32_t (*uFpippLp_t)(void*, int32_t, void*, void*, uintptr_t, void*);
 typedef uint32_t (*uFpWuipp_t)(void*, uint16_t, uint32_t, int32_t, void*, void*);
 typedef uint32_t (*uFpWuuCp_t)(void*, uint16_t, uint32_t, uint32_t, uint8_t, void*);
 typedef uint32_t (*uFpuippp_t)(void*, uint32_t, int32_t, void*, void*, void*);
@@ -2910,22 +2970,26 @@ typedef uint32_t (*uFpupuup_t)(void*, uint32_t, void*, uint32_t, uint32_t, void*
 typedef uint32_t (*uFpupupu_t)(void*, uint32_t, void*, uint32_t, void*, uint32_t);
 typedef uint32_t (*uFpupupp_t)(void*, uint32_t, void*, uint32_t, void*, void*);
 typedef uint32_t (*uFpupppu_t)(void*, uint32_t, void*, void*, void*, uint32_t);
+typedef uint32_t (*uFpLiLLp_t)(void*, uintptr_t, int32_t, uintptr_t, uintptr_t, void*);
+typedef uint32_t (*uFpLUupU_t)(void*, uintptr_t, uint64_t, uint32_t, void*, uint64_t);
 typedef uint32_t (*uFppiiii_t)(void*, void*, int32_t, int32_t, int32_t, int32_t);
 typedef uint32_t (*uFppiuup_t)(void*, void*, int32_t, uint32_t, uint32_t, void*);
 typedef uint32_t (*uFppiplp_t)(void*, void*, int32_t, void*, intptr_t, void*);
 typedef uint32_t (*uFppCCCC_t)(void*, void*, uint8_t, uint8_t, uint8_t, uint8_t);
 typedef uint32_t (*uFppuuup_t)(void*, void*, uint32_t, uint32_t, uint32_t, void*);
 typedef uint32_t (*uFppuupu_t)(void*, void*, uint32_t, uint32_t, void*, uint32_t);
+typedef uint32_t (*uFppLLup_t)(void*, void*, uintptr_t, uintptr_t, uint32_t, void*);
+typedef uint32_t (*uFppLLLu_t)(void*, void*, uintptr_t, uintptr_t, uintptr_t, uint32_t);
 typedef uint32_t (*uFppLpLp_t)(void*, void*, uintptr_t, void*, uintptr_t, void*);
 typedef uint32_t (*uFppLppL_t)(void*, void*, uintptr_t, void*, void*, uintptr_t);
 typedef uint32_t (*uFpppupp_t)(void*, void*, void*, uint32_t, void*, void*);
+typedef uint32_t (*uFpppLiu_t)(void*, void*, void*, uintptr_t, int32_t, uint32_t);
 typedef uint32_t (*uFpppLUL_t)(void*, void*, void*, uintptr_t, uint64_t, uintptr_t);
 typedef uint32_t (*uFpppLLu_t)(void*, void*, void*, uintptr_t, uintptr_t, uint32_t);
+typedef uint32_t (*uFpppLpL_t)(void*, void*, void*, uintptr_t, void*, uintptr_t);
 typedef uint32_t (*uFpppLpp_t)(void*, void*, void*, uintptr_t, void*, void*);
 typedef uint32_t (*uFppppuu_t)(void*, void*, void*, void*, uint32_t, uint32_t);
-typedef uint32_t (*uFppppLi_t)(void*, void*, void*, void*, uintptr_t, int32_t);
 typedef uint32_t (*uFppppLu_t)(void*, void*, void*, void*, uintptr_t, uint32_t);
-typedef uint32_t (*uFppppLp_t)(void*, void*, void*, void*, uintptr_t, void*);
 typedef uint32_t (*uFpppppi_t)(void*, void*, void*, void*, void*, int32_t);
 typedef uint32_t (*uFpppppp_t)(void*, void*, void*, void*, void*, void*);
 typedef uint32_t (*uFbippup_t)(void*, int32_t, void*, void*, uint32_t, void*);
@@ -3363,21 +3427,26 @@ typedef uint32_t (*uFElppppp_t)(x64emu_t*, intptr_t, void*, void*, void*, void*,
 typedef uint32_t (*uFEpiuppp_t)(x64emu_t*, void*, int32_t, uint32_t, void*, void*, void*);
 typedef uint32_t (*uFEpuuppp_t)(x64emu_t*, void*, uint32_t, uint32_t, void*, void*, void*);
 typedef uint32_t (*uFEpppLpp_t)(x64emu_t*, void*, void*, void*, uintptr_t, void*, void*);
+typedef uint32_t (*uFEppppLi_t)(x64emu_t*, void*, void*, void*, void*, uintptr_t, int32_t);
+typedef uint32_t (*uFEppppLp_t)(x64emu_t*, void*, void*, void*, void*, uintptr_t, void*);
 typedef uint32_t (*uFEpppppp_t)(x64emu_t*, void*, void*, void*, void*, void*, void*);
 typedef uint32_t (*uFiiiuuuu_t)(int32_t, int32_t, int32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*uFuippppp_t)(uint32_t, int32_t, void*, void*, void*, void*, void*);
+typedef uint32_t (*uFupppUup_t)(uint32_t, void*, void*, void*, uint64_t, uint32_t, void*);
 typedef uint32_t (*uFpippppp_t)(void*, int32_t, void*, void*, void*, void*, void*);
 typedef uint32_t (*uFpuuuuuu_t)(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*uFpuuuupp_t)(void*, uint32_t, uint32_t, uint32_t, uint32_t, void*, void*);
 typedef uint32_t (*uFpuuuppp_t)(void*, uint32_t, uint32_t, uint32_t, void*, void*, void*);
 typedef uint32_t (*uFpuupppp_t)(void*, uint32_t, uint32_t, void*, void*, void*, void*);
+typedef uint32_t (*uFpLpiUup_t)(void*, uintptr_t, void*, int32_t, uint64_t, uint32_t, void*);
+typedef uint32_t (*uFpLpLLLu_t)(void*, uintptr_t, void*, uintptr_t, uintptr_t, uintptr_t, uint32_t);
 typedef uint32_t (*uFppiippp_t)(void*, void*, int32_t, int32_t, void*, void*, void*);
 typedef uint32_t (*uFppiuppi_t)(void*, void*, int32_t, uint32_t, void*, void*, int32_t);
 typedef uint32_t (*uFppiuppp_t)(void*, void*, int32_t, uint32_t, void*, void*, void*);
 typedef uint32_t (*uFppuiupu_t)(void*, void*, uint32_t, int32_t, uint32_t, void*, uint32_t);
 typedef uint32_t (*uFppuuuup_t)(void*, void*, uint32_t, uint32_t, uint32_t, uint32_t, void*);
 typedef uint32_t (*uFpppLLpu_t)(void*, void*, void*, uintptr_t, uintptr_t, void*, uint32_t);
-typedef uint32_t (*uFppppLiu_t)(void*, void*, void*, void*, uintptr_t, int32_t, uint32_t);
+typedef uint32_t (*uFppppLLu_t)(void*, void*, void*, void*, uintptr_t, uintptr_t, uint32_t);
 typedef uint32_t (*uFppppppu_t)(void*, void*, void*, void*, void*, void*, uint32_t);
 typedef uint32_t (*uFppppppp_t)(void*, void*, void*, void*, void*, void*, void*);
 typedef uint64_t (*UFbCCuwwu_t)(void*, uint8_t, uint8_t, uint32_t, int16_t, int16_t, uint32_t);
@@ -3576,6 +3645,7 @@ typedef void (*vFpppuiiii_t)(void*, void*, void*, uint32_t, int32_t, int32_t, in
 typedef void (*vFpppuulll_t)(void*, void*, void*, uint32_t, uint32_t, intptr_t, intptr_t, intptr_t);
 typedef void (*vFpppLpppp_t)(void*, void*, void*, uintptr_t, void*, void*, void*, void*);
 typedef void (*vFppppiiii_t)(void*, void*, void*, void*, int32_t, int32_t, int32_t, int32_t);
+typedef void (*vFpppppiii_t)(void*, void*, void*, void*, void*, int32_t, int32_t, int32_t);
 typedef void (*vFpppppuuu_t)(void*, void*, void*, void*, void*, uint32_t, uint32_t, uint32_t);
 typedef void (*vFppppppui_t)(void*, void*, void*, void*, void*, void*, uint32_t, int32_t);
 typedef void (*vFppppppLL_t)(void*, void*, void*, void*, void*, void*, uintptr_t, uintptr_t);
@@ -3672,17 +3742,25 @@ typedef uint32_t (*uFEipupppp_t)(x64emu_t*, int32_t, void*, uint32_t, void*, voi
 typedef uint32_t (*uFEpuuuppp_t)(x64emu_t*, void*, uint32_t, uint32_t, uint32_t, void*, void*, void*);
 typedef uint32_t (*uFEppupppp_t)(x64emu_t*, void*, void*, uint32_t, void*, void*, void*, void*);
 typedef uint32_t (*uFEpppuppp_t)(x64emu_t*, void*, void*, void*, uint32_t, void*, void*, void*);
+typedef uint32_t (*uFEppppLiu_t)(x64emu_t*, void*, void*, void*, void*, uintptr_t, int32_t, uint32_t);
 typedef uint32_t (*uFEppppppp_t)(x64emu_t*, void*, void*, void*, void*, void*, void*, void*);
 typedef uint32_t (*uFuipppppp_t)(uint32_t, int32_t, void*, void*, void*, void*, void*, void*);
 typedef uint32_t (*uFuupuuiuf_t)(uint32_t, uint32_t, void*, uint32_t, uint32_t, int32_t, uint32_t, float);
 typedef uint32_t (*uFulpppppp_t)(uint32_t, intptr_t, void*, void*, void*, void*, void*, void*);
+typedef uint32_t (*uFupiupppp_t)(uint32_t, void*, int32_t, uint32_t, void*, void*, void*, void*);
 typedef uint32_t (*uFpuupupuu_t)(void*, uint32_t, uint32_t, void*, uint32_t, void*, uint32_t, uint32_t);
 typedef uint32_t (*uFpupuuuCp_t)(void*, uint32_t, void*, uint32_t, uint32_t, uint32_t, uint8_t, void*);
 typedef uint32_t (*uFpupLpupp_t)(void*, uint32_t, void*, uintptr_t, void*, uint32_t, void*, void*);
+typedef uint32_t (*uFpUpULupU_t)(void*, uint64_t, void*, uint64_t, uintptr_t, uint32_t, void*, uint64_t);
+typedef uint32_t (*uFpLLpLLLu_t)(void*, uintptr_t, uintptr_t, void*, uintptr_t, uintptr_t, uintptr_t, uint32_t);
+typedef uint32_t (*uFpLpLLLup_t)(void*, uintptr_t, void*, uintptr_t, uintptr_t, uintptr_t, uint32_t, void*);
+typedef uint32_t (*uFpLpLLLLu_t)(void*, uintptr_t, void*, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uint32_t);
+typedef uint32_t (*uFpLpLLLpu_t)(void*, uintptr_t, void*, uintptr_t, uintptr_t, uintptr_t, void*, uint32_t);
 typedef uint32_t (*uFppipuupp_t)(void*, void*, int32_t, void*, uint32_t, uint32_t, void*, void*);
 typedef uint32_t (*uFppuuuupp_t)(void*, void*, uint32_t, uint32_t, uint32_t, uint32_t, void*, void*);
 typedef uint32_t (*uFppuuuppu_t)(void*, void*, uint32_t, uint32_t, uint32_t, void*, void*, uint32_t);
 typedef uint32_t (*uFppupippp_t)(void*, void*, uint32_t, void*, int32_t, void*, void*, void*);
+typedef uint32_t (*uFpppLppLu_t)(void*, void*, void*, uintptr_t, void*, void*, uintptr_t, uint32_t);
 typedef uint32_t (*uFpppLppLp_t)(void*, void*, void*, uintptr_t, void*, void*, uintptr_t, void*);
 typedef uint32_t (*uFppppuppu_t)(void*, void*, void*, void*, uint32_t, void*, void*, uint32_t);
 typedef uint32_t (*uFpppppupp_t)(void*, void*, void*, void*, void*, uint32_t, void*, void*);
@@ -3885,14 +3963,19 @@ typedef int32_t (*iFppppppupp_t)(void*, void*, void*, void*, void*, void*, uint3
 typedef int32_t (*iFppppppppu_t)(void*, void*, void*, void*, void*, void*, void*, void*, uint32_t);
 typedef int32_t (*iFppppppppp_t)(void*, void*, void*, void*, void*, void*, void*, void*, void*);
 typedef uint32_t (*uFEipuppppp_t)(x64emu_t*, int32_t, void*, uint32_t, void*, void*, void*, void*, void*);
+typedef uint32_t (*uFEUuuppuup_t)(x64emu_t*, uint64_t, uint32_t, uint32_t, void*, void*, uint32_t, uint32_t, void*);
 typedef uint32_t (*uFEppuipppp_t)(x64emu_t*, void*, void*, uint32_t, int32_t, void*, void*, void*, void*);
 typedef uint32_t (*uFEpppufppp_t)(x64emu_t*, void*, void*, void*, uint32_t, float, void*, void*, void*);
 typedef uint32_t (*uFuulpiuiuf_t)(uint32_t, uint32_t, intptr_t, void*, int32_t, uint32_t, int32_t, uint32_t, float);
 typedef uint32_t (*uFpuupuppuu_t)(void*, uint32_t, uint32_t, void*, uint32_t, void*, void*, uint32_t, uint32_t);
 typedef uint32_t (*uFpLiipLLLp_t)(void*, uintptr_t, int32_t, int32_t, void*, uintptr_t, uintptr_t, uintptr_t, void*);
+typedef uint32_t (*uFpLLpLLLup_t)(void*, uintptr_t, uintptr_t, void*, uintptr_t, uintptr_t, uintptr_t, uint32_t, void*);
+typedef uint32_t (*uFpLLpLLLpu_t)(void*, uintptr_t, uintptr_t, void*, uintptr_t, uintptr_t, uintptr_t, void*, uint32_t);
+typedef uint32_t (*uFpLpLLLLup_t)(void*, uintptr_t, void*, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uint32_t, void*);
 typedef uint32_t (*uFppupipppp_t)(void*, void*, uint32_t, void*, int32_t, void*, void*, void*, void*);
 typedef uint32_t (*uFppLpLuppp_t)(void*, void*, uintptr_t, void*, uintptr_t, uint32_t, void*, void*, void*);
 typedef uint32_t (*uFpppupippp_t)(void*, void*, void*, uint32_t, void*, int32_t, void*, void*, void*);
+typedef uint32_t (*uFpppLppLLu_t)(void*, void*, void*, uintptr_t, void*, void*, uintptr_t, uintptr_t, uint32_t);
 typedef uint32_t (*uFppppppppp_t)(void*, void*, void*, void*, void*, void*, void*, void*, void*);
 typedef uint32_t (*uFbupuuuuup_t)(void*, uint32_t, void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, void*);
 typedef uint64_t (*UFbCCCuwwup_t)(void*, uint8_t, uint8_t, uint8_t, uint32_t, int16_t, int16_t, uint32_t, void*);
@@ -4488,6 +4571,7 @@ void iFb(x64emu_t *emu, uintptr_t fcn) { iFb_t fn = (iFb_t)fcn; void *aligned_xc
 void IFv(x64emu_t *emu, uintptr_t fcn) { IFv_t fn = (IFv_t)fcn; S_RAX=(int64_t)fn(); }
 void IFi(x64emu_t *emu, uintptr_t fcn) { IFi_t fn = (IFi_t)fcn; S_RAX=(int64_t)fn((int32_t)R_RDI); }
 void IFI(x64emu_t *emu, uintptr_t fcn) { IFI_t fn = (IFI_t)fcn; S_RAX=(int64_t)fn((int64_t)R_RDI); }
+void IFU(x64emu_t *emu, uintptr_t fcn) { IFU_t fn = (IFU_t)fcn; S_RAX=(int64_t)fn((uint64_t)R_RDI); }
 void IFf(x64emu_t *emu, uintptr_t fcn) { IFf_t fn = (IFf_t)fcn; S_RAX=(int64_t)fn(getXMM(emu, 0)->f[0]); }
 void IFd(x64emu_t *emu, uintptr_t fcn) { IFd_t fn = (IFd_t)fcn; S_RAX=(int64_t)fn(getXMM(emu, 0)->d[0]); }
 void IFp(x64emu_t *emu, uintptr_t fcn) { IFp_t fn = (IFp_t)fcn; S_RAX=(int64_t)fn((void*)R_RDI); }
@@ -4609,6 +4693,7 @@ void vFud(x64emu_t *emu, uintptr_t fcn) { vFud_t fn = (vFud_t)fcn; fn((uint32_t)
 void vFul(x64emu_t *emu, uintptr_t fcn) { vFul_t fn = (vFul_t)fcn; fn((uint32_t)R_RDI, (intptr_t)R_RSI); }
 void vFuL(x64emu_t *emu, uintptr_t fcn) { vFuL_t fn = (vFuL_t)fcn; fn((uint32_t)R_RDI, (uintptr_t)R_RSI); }
 void vFup(x64emu_t *emu, uintptr_t fcn) { vFup_t fn = (vFup_t)fcn; fn((uint32_t)R_RDI, (void*)R_RSI); }
+void vFUI(x64emu_t *emu, uintptr_t fcn) { vFUI_t fn = (vFUI_t)fcn; fn((uint64_t)R_RDI, (int64_t)R_RSI); }
 void vFUu(x64emu_t *emu, uintptr_t fcn) { vFUu_t fn = (vFUu_t)fcn; fn((uint64_t)R_RDI, (uint32_t)R_RSI); }
 void vFfC(x64emu_t *emu, uintptr_t fcn) { vFfC_t fn = (vFfC_t)fcn; fn(getXMM(emu, 0)->f[0], (uint8_t)R_RDI); }
 void vFff(x64emu_t *emu, uintptr_t fcn) { vFff_t fn = (vFff_t)fcn; fn(getXMM(emu, 0)->f[0], getXMM(emu, 1)->f[0]); }
@@ -4699,6 +4784,7 @@ void IFEp(x64emu_t *emu, uintptr_t fcn) { IFEp_t fn = (IFEp_t)fcn; S_RAX=(int64_
 void IFip(x64emu_t *emu, uintptr_t fcn) { IFip_t fn = (IFip_t)fcn; S_RAX=(int64_t)fn((int32_t)R_RDI, (void*)R_RSI); }
 void IFII(x64emu_t *emu, uintptr_t fcn) { IFII_t fn = (IFII_t)fcn; S_RAX=(int64_t)fn((int64_t)R_RDI, (int64_t)R_RSI); }
 void IFuu(x64emu_t *emu, uintptr_t fcn) { IFuu_t fn = (IFuu_t)fcn; S_RAX=(int64_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI); }
+void IFUI(x64emu_t *emu, uintptr_t fcn) { IFUI_t fn = (IFUI_t)fcn; S_RAX=(int64_t)fn((uint64_t)R_RDI, (int64_t)R_RSI); }
 void IFpi(x64emu_t *emu, uintptr_t fcn) { IFpi_t fn = (IFpi_t)fcn; S_RAX=(int64_t)fn((void*)R_RDI, (int32_t)R_RSI); }
 void IFpu(x64emu_t *emu, uintptr_t fcn) { IFpu_t fn = (IFpu_t)fcn; S_RAX=(int64_t)fn((void*)R_RDI, (uint32_t)R_RSI); }
 void IFpd(x64emu_t *emu, uintptr_t fcn) { IFpd_t fn = (IFpd_t)fcn; S_RAX=(int64_t)fn((void*)R_RDI, getXMM(emu, 0)->d[0]); }
@@ -4724,12 +4810,15 @@ void uFii(x64emu_t *emu, uintptr_t fcn) { uFii_t fn = (uFii_t)fcn; R_RAX=(uint32
 void uFiu(x64emu_t *emu, uintptr_t fcn) { uFiu_t fn = (uFiu_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, (uint32_t)R_RSI); }
 void uFip(x64emu_t *emu, uintptr_t fcn) { uFip_t fn = (uFip_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, (void*)R_RSI); }
 void uFiS(x64emu_t *emu, uintptr_t fcn) { uFiS_t fn = (uFiS_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, io_convert((void*)R_RSI)); }
+void uFWp(x64emu_t *emu, uintptr_t fcn) { uFWp_t fn = (uFWp_t)fcn; R_RAX=(uint32_t)fn((uint16_t)R_RDI, (void*)R_RSI); }
 void uFui(x64emu_t *emu, uintptr_t fcn) { uFui_t fn = (uFui_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (int32_t)R_RSI); }
 void uFuu(x64emu_t *emu, uintptr_t fcn) { uFuu_t fn = (uFuu_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI); }
+void uFuU(x64emu_t *emu, uintptr_t fcn) { uFuU_t fn = (uFuU_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint64_t)R_RSI); }
 void uFuL(x64emu_t *emu, uintptr_t fcn) { uFuL_t fn = (uFuL_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uintptr_t)R_RSI); }
 void uFup(x64emu_t *emu, uintptr_t fcn) { uFup_t fn = (uFup_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI); }
 void uFuS(x64emu_t *emu, uintptr_t fcn) { uFuS_t fn = (uFuS_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, io_convert((void*)R_RSI)); }
 void uFUi(x64emu_t *emu, uintptr_t fcn) { uFUi_t fn = (uFUi_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (int32_t)R_RSI); }
+void uFUu(x64emu_t *emu, uintptr_t fcn) { uFUu_t fn = (uFUu_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint32_t)R_RSI); }
 void uFUL(x64emu_t *emu, uintptr_t fcn) { uFUL_t fn = (uFUL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI); }
 void uFUp(x64emu_t *emu, uintptr_t fcn) { uFUp_t fn = (uFUp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI); }
 void uFpw(x64emu_t *emu, uintptr_t fcn) { uFpw_t fn = (uFpw_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int16_t)R_RSI); }
@@ -5150,6 +5239,7 @@ void IFiIi(x64emu_t *emu, uintptr_t fcn) { IFiIi_t fn = (IFiIi_t)fcn; S_RAX=(int
 void IFIII(x64emu_t *emu, uintptr_t fcn) { IFIII_t fn = (IFIII_t)fcn; S_RAX=(int64_t)fn((int64_t)R_RDI, (int64_t)R_RSI, (int64_t)R_RDX); }
 void IFIUU(x64emu_t *emu, uintptr_t fcn) { IFIUU_t fn = (IFIUU_t)fcn; S_RAX=(int64_t)fn((int64_t)R_RDI, (uint64_t)R_RSI, (uint64_t)R_RDX); }
 void IFupI(x64emu_t *emu, uintptr_t fcn) { IFupI_t fn = (IFupI_t)fcn; S_RAX=(int64_t)fn((uint32_t)R_RDI, (void*)R_RSI, (int64_t)R_RDX); }
+void IFUII(x64emu_t *emu, uintptr_t fcn) { IFUII_t fn = (IFUII_t)fcn; S_RAX=(int64_t)fn((uint64_t)R_RDI, (int64_t)R_RSI, (int64_t)R_RDX); }
 void IFUUU(x64emu_t *emu, uintptr_t fcn) { IFUUU_t fn = (IFUUU_t)fcn; S_RAX=(int64_t)fn((uint64_t)R_RDI, (uint64_t)R_RSI, (uint64_t)R_RDX); }
 void IFpIi(x64emu_t *emu, uintptr_t fcn) { IFpIi_t fn = (IFpIi_t)fcn; S_RAX=(int64_t)fn((void*)R_RDI, (int64_t)R_RSI, (int32_t)R_RDX); }
 void IFpIu(x64emu_t *emu, uintptr_t fcn) { IFpIu_t fn = (IFpIu_t)fcn; S_RAX=(int64_t)fn((void*)R_RDI, (int64_t)R_RSI, (uint32_t)R_RDX); }
@@ -5178,6 +5268,7 @@ void uFuip(x64emu_t *emu, uintptr_t fcn) { uFuip_t fn = (uFuip_t)fcn; R_RAX=(uin
 void uFuCC(x64emu_t *emu, uintptr_t fcn) { uFuCC_t fn = (uFuCC_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint8_t)R_RSI, (uint8_t)R_RDX); }
 void uFuWi(x64emu_t *emu, uintptr_t fcn) { uFuWi_t fn = (uFuWi_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint16_t)R_RSI, (int32_t)R_RDX); }
 void uFuuu(x64emu_t *emu, uintptr_t fcn) { uFuuu_t fn = (uFuuu_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX); }
+void uFuuU(x64emu_t *emu, uintptr_t fcn) { uFuuU_t fn = (uFuuU_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (uint64_t)R_RDX); }
 void uFuup(x64emu_t *emu, uintptr_t fcn) { uFuup_t fn = (uFuup_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (void*)R_RDX); }
 void uFufp(x64emu_t *emu, uintptr_t fcn) { uFufp_t fn = (uFufp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, getXMM(emu, 0)->f[0], (void*)R_RSI); }
 void uFupu(x64emu_t *emu, uintptr_t fcn) { uFupu_t fn = (uFupu_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (uint32_t)R_RDX); }
@@ -5188,16 +5279,23 @@ void uFuNN(x64emu_t *emu, uintptr_t fcn) { uFuNN_t fn = (uFuNN_t)fcn; R_RAX=(uin
 void uFUCL(x64emu_t *emu, uintptr_t fcn) { uFUCL_t fn = (uFUCL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint8_t)R_RSI, (uintptr_t)R_RDX); }
 void uFUWL(x64emu_t *emu, uintptr_t fcn) { uFUWL_t fn = (uFUWL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint16_t)R_RSI, (uintptr_t)R_RDX); }
 void uFUuL(x64emu_t *emu, uintptr_t fcn) { uFUuL_t fn = (uFUuL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint32_t)R_RSI, (uintptr_t)R_RDX); }
+void uFUup(x64emu_t *emu, uintptr_t fcn) { uFUup_t fn = (uFUup_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint32_t)R_RSI, (void*)R_RDX); }
 void uFUUL(x64emu_t *emu, uintptr_t fcn) { uFUUL_t fn = (uFUUL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint64_t)R_RSI, (uintptr_t)R_RDX); }
+void uFUUp(x64emu_t *emu, uintptr_t fcn) { uFUUp_t fn = (uFUUp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint64_t)R_RSI, (void*)R_RDX); }
+void uFULp(x64emu_t *emu, uintptr_t fcn) { uFULp_t fn = (uFULp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX); }
 void uFUpL(x64emu_t *emu, uintptr_t fcn) { uFUpL_t fn = (uFUpL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX); }
+void uFUpp(x64emu_t *emu, uintptr_t fcn) { uFUpp_t fn = (uFUpp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (void*)R_RDX); }
 void uFpii(x64emu_t *emu, uintptr_t fcn) { uFpii_t fn = (uFpii_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (int32_t)R_RDX); }
 void uFpiu(x64emu_t *emu, uintptr_t fcn) { uFpiu_t fn = (uFpiu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (uint32_t)R_RDX); }
 void uFpif(x64emu_t *emu, uintptr_t fcn) { uFpif_t fn = (uFpif_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, getXMM(emu, 0)->f[0]); }
+void uFpiL(x64emu_t *emu, uintptr_t fcn) { uFpiL_t fn = (uFpiL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (uintptr_t)R_RDX); }
 void uFpip(x64emu_t *emu, uintptr_t fcn) { uFpip_t fn = (uFpip_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX); }
 void uFpCi(x64emu_t *emu, uintptr_t fcn) { uFpCi_t fn = (uFpCi_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint8_t)R_RSI, (int32_t)R_RDX); }
+void uFpCL(x64emu_t *emu, uintptr_t fcn) { uFpCL_t fn = (uFpCL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint8_t)R_RSI, (uintptr_t)R_RDX); }
 void uFpWi(x64emu_t *emu, uintptr_t fcn) { uFpWi_t fn = (uFpWi_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, (int32_t)R_RDX); }
 void uFpWu(x64emu_t *emu, uintptr_t fcn) { uFpWu_t fn = (uFpWu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, (uint32_t)R_RDX); }
 void uFpWf(x64emu_t *emu, uintptr_t fcn) { uFpWf_t fn = (uFpWf_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, getXMM(emu, 0)->f[0]); }
+void uFpWL(x64emu_t *emu, uintptr_t fcn) { uFpWL_t fn = (uFpWL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, (uintptr_t)R_RDX); }
 void uFpWp(x64emu_t *emu, uintptr_t fcn) { uFpWp_t fn = (uFpWp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, (void*)R_RDX); }
 void uFpui(x64emu_t *emu, uintptr_t fcn) { uFpui_t fn = (uFpui_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (int32_t)R_RDX); }
 void uFpuW(x64emu_t *emu, uintptr_t fcn) { uFpuW_t fn = (uFpuW_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint16_t)R_RDX); }
@@ -5877,9 +5975,17 @@ void uFiiuu(x64emu_t *emu, uintptr_t fcn) { uFiiuu_t fn = (uFiiuu_t)fcn; R_RAX=(
 void uFiipp(x64emu_t *emu, uintptr_t fcn) { uFiipp_t fn = (uFiipp_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFifff(x64emu_t *emu, uintptr_t fcn) { uFifff_t fn = (uFifff_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, getXMM(emu, 0)->f[0], getXMM(emu, 1)->f[0], getXMM(emu, 2)->f[0]); }
 void uFippp(x64emu_t *emu, uintptr_t fcn) { uFippp_t fn = (uFippp_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX); }
+void uFIupp(x64emu_t *emu, uintptr_t fcn) { uFIupp_t fn = (uFIupp_t)fcn; R_RAX=(uint32_t)fn((int64_t)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
+void uFWWWp(x64emu_t *emu, uintptr_t fcn) { uFWWWp_t fn = (uFWWWp_t)fcn; R_RAX=(uint32_t)fn((uint16_t)R_RDI, (uint16_t)R_RSI, (uint16_t)R_RDX, (void*)R_RCX); }
+void uFWWLp(x64emu_t *emu, uintptr_t fcn) { uFWWLp_t fn = (uFWWLp_t)fcn; R_RAX=(uint32_t)fn((uint16_t)R_RDI, (uint16_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
+void uFWWpp(x64emu_t *emu, uintptr_t fcn) { uFWWpp_t fn = (uFWWpp_t)fcn; R_RAX=(uint32_t)fn((uint16_t)R_RDI, (uint16_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFuipi(x64emu_t *emu, uintptr_t fcn) { uFuipi_t fn = (uFuipi_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (int32_t)R_RCX); }
 void uFuuuu(x64emu_t *emu, uintptr_t fcn) { uFuuuu_t fn = (uFuuuu_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX); }
+void uFuuup(x64emu_t *emu, uintptr_t fcn) { uFuuup_t fn = (uFuuup_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX); }
+void uFuuUu(x64emu_t *emu, uintptr_t fcn) { uFuuUu_t fn = (uFuuUu_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (uint64_t)R_RDX, (uint32_t)R_RCX); }
+void uFuuUU(x64emu_t *emu, uintptr_t fcn) { uFuuUU_t fn = (uFuuUU_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (uint64_t)R_RDX, (uint64_t)R_RCX); }
 void uFuupp(x64emu_t *emu, uintptr_t fcn) { uFuupp_t fn = (uFuupp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
+void uFuUUu(x64emu_t *emu, uintptr_t fcn) { uFuUUu_t fn = (uFuUUu_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint64_t)R_RSI, (uint64_t)R_RDX, (uint32_t)R_RCX); }
 void uFupup(x64emu_t *emu, uintptr_t fcn) { uFupup_t fn = (uFupup_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX); }
 void uFuppU(x64emu_t *emu, uintptr_t fcn) { uFuppU_t fn = (uFuppU_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint64_t)R_RCX); }
 void uFuppd(x64emu_t *emu, uintptr_t fcn) { uFuppd_t fn = (uFuppd_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (void*)R_RDX, getXMM(emu, 0)->d[0]); }
@@ -5887,24 +5993,33 @@ void uFuppp(x64emu_t *emu, uintptr_t fcn) { uFuppp_t fn = (uFuppp_t)fcn; R_RAX=(
 void uFUiLL(x64emu_t *emu, uintptr_t fcn) { uFUiLL_t fn = (uFUiLL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (int32_t)R_RSI, (uintptr_t)R_RDX, (uintptr_t)R_RCX); }
 void uFUCLp(x64emu_t *emu, uintptr_t fcn) { uFUCLp_t fn = (uFUCLp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint8_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
 void uFUWLp(x64emu_t *emu, uintptr_t fcn) { uFUWLp_t fn = (uFUWLp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint16_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
+void uFUuup(x64emu_t *emu, uintptr_t fcn) { uFUuup_t fn = (uFUuup_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX); }
 void uFUuLp(x64emu_t *emu, uintptr_t fcn) { uFUuLp_t fn = (uFUuLp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint32_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
+void uFUUup(x64emu_t *emu, uintptr_t fcn) { uFUUup_t fn = (uFUUup_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint64_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX); }
+void uFUUUp(x64emu_t *emu, uintptr_t fcn) { uFUUUp_t fn = (uFUUUp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint64_t)R_RSI, (uint64_t)R_RDX, (void*)R_RCX); }
 void uFUULp(x64emu_t *emu, uintptr_t fcn) { uFUULp_t fn = (uFUULp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint64_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
+void uFUUpp(x64emu_t *emu, uintptr_t fcn) { uFUUpp_t fn = (uFUUpp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint64_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFULip(x64emu_t *emu, uintptr_t fcn) { uFULip_t fn = (uFULip_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (int32_t)R_RDX, (void*)R_RCX); }
 void uFULui(x64emu_t *emu, uintptr_t fcn) { uFULui_t fn = (uFULui_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint32_t)R_RDX, (int32_t)R_RCX); }
+void uFULup(x64emu_t *emu, uintptr_t fcn) { uFULup_t fn = (uFULup_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX); }
 void uFULpL(x64emu_t *emu, uintptr_t fcn) { uFULpL_t fn = (uFULpL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX); }
 void uFUpLL(x64emu_t *emu, uintptr_t fcn) { uFUpLL_t fn = (uFUpLL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (uintptr_t)R_RCX); }
 void uFUpLp(x64emu_t *emu, uintptr_t fcn) { uFUpLp_t fn = (uFUpLp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
+void uFUppp(x64emu_t *emu, uintptr_t fcn) { uFUppp_t fn = (uFUppp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFLpUp(x64emu_t *emu, uintptr_t fcn) { uFLpUp_t fn = (uFLpUp_t)fcn; R_RAX=(uint32_t)fn((uintptr_t)R_RDI, (void*)R_RSI, (uint64_t)R_RDX, (void*)R_RCX); }
 void uFLppp(x64emu_t *emu, uintptr_t fcn) { uFLppp_t fn = (uFLppp_t)fcn; R_RAX=(uint32_t)fn((uintptr_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFpiii(x64emu_t *emu, uintptr_t fcn) { uFpiii_t fn = (uFpiii_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (int32_t)R_RDX, (int32_t)R_RCX); }
 void uFpiiu(x64emu_t *emu, uintptr_t fcn) { uFpiiu_t fn = (uFpiiu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (int32_t)R_RDX, (uint32_t)R_RCX); }
 void uFpiip(x64emu_t *emu, uintptr_t fcn) { uFpiip_t fn = (uFpiip_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (int32_t)R_RDX, (void*)R_RCX); }
 void uFpiup(x64emu_t *emu, uintptr_t fcn) { uFpiup_t fn = (uFpiup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX); }
+void uFpiLp(x64emu_t *emu, uintptr_t fcn) { uFpiLp_t fn = (uFpiLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
 void uFpipi(x64emu_t *emu, uintptr_t fcn) { uFpipi_t fn = (uFpipi_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (int32_t)R_RCX); }
 void uFpipu(x64emu_t *emu, uintptr_t fcn) { uFpipu_t fn = (uFpipu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (uint32_t)R_RCX); }
 void uFpipL(x64emu_t *emu, uintptr_t fcn) { uFpipL_t fn = (uFpipL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX); }
 void uFpipp(x64emu_t *emu, uintptr_t fcn) { uFpipp_t fn = (uFpipp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFpCCC(x64emu_t *emu, uintptr_t fcn) { uFpCCC_t fn = (uFpCCC_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint8_t)R_RSI, (uint8_t)R_RDX, (uint8_t)R_RCX); }
+void uFpCLp(x64emu_t *emu, uintptr_t fcn) { uFpCLp_t fn = (uFpCLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint8_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
+void uFpWLp(x64emu_t *emu, uintptr_t fcn) { uFpWLp_t fn = (uFpWLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
 void uFpuii(x64emu_t *emu, uintptr_t fcn) { uFpuii_t fn = (uFpuii_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (int32_t)R_RDX, (int32_t)R_RCX); }
 void uFpuui(x64emu_t *emu, uintptr_t fcn) { uFpuui_t fn = (uFpuui_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (int32_t)R_RCX); }
 void uFpuuu(x64emu_t *emu, uintptr_t fcn) { uFpuuu_t fn = (uFpuuu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX); }
@@ -5921,6 +6036,8 @@ void uFpULu(x64emu_t *emu, uintptr_t fcn) { uFpULu_t fn = (uFpULu_t)fcn; R_RAX=(
 void uFpULp(x64emu_t *emu, uintptr_t fcn) { uFpULp_t fn = (uFpULp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint64_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX); }
 void uFpUpp(x64emu_t *emu, uintptr_t fcn) { uFpUpp_t fn = (uFpUpp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint64_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFplup(x64emu_t *emu, uintptr_t fcn) { uFplup_t fn = (uFplup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (intptr_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX); }
+void uFpLip(x64emu_t *emu, uintptr_t fcn) { uFpLip_t fn = (uFpLip_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (int32_t)R_RDX, (void*)R_RCX); }
+void uFpLui(x64emu_t *emu, uintptr_t fcn) { uFpLui_t fn = (uFpLui_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uint32_t)R_RDX, (int32_t)R_RCX); }
 void uFpLUL(x64emu_t *emu, uintptr_t fcn) { uFpLUL_t fn = (uFpLUL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uint64_t)R_RDX, (uintptr_t)R_RCX); }
 void uFpLpU(x64emu_t *emu, uintptr_t fcn) { uFpLpU_t fn = (uFpLpU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uint64_t)R_RCX); }
 void uFpLpL(x64emu_t *emu, uintptr_t fcn) { uFpLpL_t fn = (uFpLpL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX); }
@@ -5933,6 +6050,7 @@ void uFppui(x64emu_t *emu, uintptr_t fcn) { uFppui_t fn = (uFppui_t)fcn; R_RAX=(
 void uFppuu(x64emu_t *emu, uintptr_t fcn) { uFppuu_t fn = (uFppuu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX); }
 void uFppuU(x64emu_t *emu, uintptr_t fcn) { uFppuU_t fn = (uFppuU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint64_t)R_RCX); }
 void uFppup(x64emu_t *emu, uintptr_t fcn) { uFppup_t fn = (uFppup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX); }
+void uFppUu(x64emu_t *emu, uintptr_t fcn) { uFppUu_t fn = (uFppUu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint64_t)R_RDX, (uint32_t)R_RCX); }
 void uFppUL(x64emu_t *emu, uintptr_t fcn) { uFppUL_t fn = (uFppUL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint64_t)R_RDX, (uintptr_t)R_RCX); }
 void uFpplp(x64emu_t *emu, uintptr_t fcn) { uFpplp_t fn = (uFpplp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (intptr_t)R_RDX, (void*)R_RCX); }
 void uFppLi(x64emu_t *emu, uintptr_t fcn) { uFppLi_t fn = (uFppLi_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (int32_t)R_RCX); }
@@ -6610,6 +6728,7 @@ void iFpSipp(x64emu_t *emu, uintptr_t fcn) { iFpSipp_t fn = (iFpSipp_t)fcn; R_RA
 void iFpSuif(x64emu_t *emu, uintptr_t fcn) { iFpSuif_t fn = (iFpSuif_t)fcn; R_RAX=(int)fn((void*)R_RDI, io_convert((void*)R_RSI), (uint32_t)R_RDX, (int32_t)R_RCX, getXMM(emu, 0)->f[0]); }
 void iFSppLp(x64emu_t *emu, uintptr_t fcn) { iFSppLp_t fn = (iFSppLp_t)fcn; R_RAX=(int)fn(io_convert((void*)R_RDI), (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8); }
 void iFSpppi(x64emu_t *emu, uintptr_t fcn) { iFSpppi_t fn = (iFSpppi_t)fcn; R_RAX=(int)fn(io_convert((void*)R_RDI), (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (int32_t)R_R8); }
+void IFUuIUu(x64emu_t *emu, uintptr_t fcn) { IFUuIUu_t fn = (IFUuIUu_t)fcn; S_RAX=(int64_t)fn((uint64_t)R_RDI, (uint32_t)R_RSI, (int64_t)R_RDX, (uint64_t)R_RCX, (uint32_t)R_R8); }
 void IFpLIII(x64emu_t *emu, uintptr_t fcn) { IFpLIII_t fn = (IFpLIII_t)fcn; S_RAX=(int64_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (int64_t)R_RDX, (int64_t)R_RCX, (int64_t)R_R8); }
 void CFppCii(x64emu_t *emu, uintptr_t fcn) { CFppCii_t fn = (CFppCii_t)fcn; R_RAX=(unsigned char)fn((void*)R_RDI, (void*)R_RSI, (uint8_t)R_RDX, (int32_t)R_RCX, (int32_t)R_R8); }
 void CFppWii(x64emu_t *emu, uintptr_t fcn) { CFppWii_t fn = (CFppWii_t)fcn; R_RAX=(unsigned char)fn((void*)R_RDI, (void*)R_RSI, (uint16_t)R_RDX, (int32_t)R_RCX, (int32_t)R_R8); }
@@ -6618,8 +6737,10 @@ void CFppUii(x64emu_t *emu, uintptr_t fcn) { CFppUii_t fn = (CFppUii_t)fcn; R_RA
 void CFppHii(x64emu_t *emu, uintptr_t fcn) { CFppHii_t fn = (CFppHii_t)fcn; R_RAX=(unsigned char)fn((void*)R_RDI, (void*)R_RSI, (unsigned __int128)R_RDX + ((unsigned __int128)R_RCX << 64), (int32_t)R_R8, (int32_t)R_R9); }
 void uFEiupp(x64emu_t *emu, uintptr_t fcn) { uFEiupp_t fn = (uFEiupp_t)fcn; R_RAX=(uint32_t)fn(emu, (int32_t)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFEippp(x64emu_t *emu, uintptr_t fcn) { uFEippp_t fn = (uFEippp_t)fcn; R_RAX=(uint32_t)fn(emu, (int32_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX); }
+void uFEUUpp(x64emu_t *emu, uintptr_t fcn) { uFEUUpp_t fn = (uFEUUpp_t)fcn; R_RAX=(uint32_t)fn(emu, (uint64_t)R_RDI, (uint64_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFEpipp(x64emu_t *emu, uintptr_t fcn) { uFEpipp_t fn = (uFEpipp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
 void uFEpupp(x64emu_t *emu, uintptr_t fcn) { uFEpupp_t fn = (uFEpupp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (void*)R_RCX); }
+void uFEppiU(x64emu_t *emu, uintptr_t fcn) { uFEppiU_t fn = (uFEppiU_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (uint64_t)R_RCX); }
 void uFEppiV(x64emu_t *emu, uintptr_t fcn) { uFEppiV_t fn = (uFEppiV_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (void*)(R_RSP + 8)); }
 void uFEppiA(x64emu_t *emu, uintptr_t fcn) { uFEppiA_t fn = (uFEppiA_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (void*)R_RCX); }
 void uFEpppu(x64emu_t *emu, uintptr_t fcn) { uFEpppu_t fn = (uFEpppu_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX); }
@@ -6629,8 +6750,13 @@ void uFiiiii(x64emu_t *emu, uintptr_t fcn) { uFiiiii_t fn = (uFiiiii_t)fcn; R_RA
 void uFiuuuu(x64emu_t *emu, uintptr_t fcn) { uFiuuuu_t fn = (uFiuuuu_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8); }
 void uFiuppi(x64emu_t *emu, uintptr_t fcn) { uFiuppi_t fn = (uFiuppi_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (int32_t)R_R8); }
 void uFipupp(x64emu_t *emu, uintptr_t fcn) { uFipupp_t fn = (uFipupp_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
+void uFIupUp(x64emu_t *emu, uintptr_t fcn) { uFIupUp_t fn = (uFIupUp_t)fcn; R_RAX=(uint32_t)fn((int64_t)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (uint64_t)R_RCX, (void*)R_R8); }
+void uFWUWWp(x64emu_t *emu, uintptr_t fcn) { uFWUWWp_t fn = (uFWUWWp_t)fcn; R_RAX=(uint32_t)fn((uint16_t)R_RDI, (uint64_t)R_RSI, (uint16_t)R_RDX, (uint16_t)R_RCX, (void*)R_R8); }
+void uFWUWpp(x64emu_t *emu, uintptr_t fcn) { uFWUWpp_t fn = (uFWUWpp_t)fcn; R_RAX=(uint32_t)fn((uint16_t)R_RDI, (uint64_t)R_RSI, (uint16_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
 void uFuiiii(x64emu_t *emu, uintptr_t fcn) { uFuiiii_t fn = (uFuiiii_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (int32_t)R_RSI, (int32_t)R_RDX, (int32_t)R_RCX, (int32_t)R_R8); }
+void uFupupp(x64emu_t *emu, uintptr_t fcn) { uFupupp_t fn = (uFupupp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
 void uFupLpp(x64emu_t *emu, uintptr_t fcn) { uFupLpp_t fn = (uFupLpp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
+void uFUUUpp(x64emu_t *emu, uintptr_t fcn) { uFUUUpp_t fn = (uFUUUpp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint64_t)R_RSI, (uint64_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
 void uFULCLL(x64emu_t *emu, uintptr_t fcn) { uFULCLL_t fn = (uFULCLL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint8_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8); }
 void uFULWLL(x64emu_t *emu, uintptr_t fcn) { uFULWLL_t fn = (uFULWLL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint16_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8); }
 void uFULuLL(x64emu_t *emu, uintptr_t fcn) { uFULuLL_t fn = (uFULuLL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint32_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8); }
@@ -6639,6 +6765,8 @@ void uFULLUU(x64emu_t *emu, uintptr_t fcn) { uFULLUU_t fn = (uFULLUU_t)fcn; R_RA
 void uFUpUpL(x64emu_t *emu, uintptr_t fcn) { uFUpUpL_t fn = (uFUpUpL_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (uint64_t)R_RDX, (void*)R_RCX, (uintptr_t)R_R8); }
 void uFLpppL(x64emu_t *emu, uintptr_t fcn) { uFLpppL_t fn = (uFLpppL_t)fcn; R_RAX=(uint32_t)fn((uintptr_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8); }
 void uFpiipp(x64emu_t *emu, uintptr_t fcn) { uFpiipp_t fn = (uFpiipp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (int32_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
+void uFpipiL(x64emu_t *emu, uintptr_t fcn) { uFpipiL_t fn = (uFpipiL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (int32_t)R_RCX, (uintptr_t)R_R8); }
+void uFpippL(x64emu_t *emu, uintptr_t fcn) { uFpippL_t fn = (uFpippL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8); }
 void uFpCCCC(x64emu_t *emu, uintptr_t fcn) { uFpCCCC_t fn = (uFpCCCC_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint8_t)R_RSI, (uint8_t)R_RDX, (uint8_t)R_RCX, (uint8_t)R_R8); }
 void uFpWuip(x64emu_t *emu, uintptr_t fcn) { uFpWuip_t fn = (uFpWuip_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, (uint32_t)R_RDX, (int32_t)R_RCX, (void*)R_R8); }
 void uFpuuui(x64emu_t *emu, uintptr_t fcn) { uFpuuui_t fn = (uFpuuui_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (int32_t)R_R8); }
@@ -6652,8 +6780,13 @@ void uFpupLp(x64emu_t *emu, uintptr_t fcn) { uFpupLp_t fn = (uFpupLp_t)fcn; R_RA
 void uFpuppp(x64emu_t *emu, uintptr_t fcn) { uFpuppp_t fn = (uFpuppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8); }
 void uFpULuU(x64emu_t *emu, uintptr_t fcn) { uFpULuU_t fn = (uFpULuU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint64_t)R_RSI, (uintptr_t)R_RDX, (uint32_t)R_RCX, (uint64_t)R_R8); }
 void uFpUppp(x64emu_t *emu, uintptr_t fcn) { uFpUppp_t fn = (uFpUppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint64_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8); }
+void uFpLiLL(x64emu_t *emu, uintptr_t fcn) { uFpLiLL_t fn = (uFpLiLL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (int32_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8); }
 void uFpLuUL(x64emu_t *emu, uintptr_t fcn) { uFpLuUL_t fn = (uFpLuUL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uint32_t)R_RDX, (uint64_t)R_RCX, (uintptr_t)R_R8); }
+void uFpLupL(x64emu_t *emu, uintptr_t fcn) { uFpLupL_t fn = (uFpLupL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (uintptr_t)R_R8); }
+void uFpLupp(x64emu_t *emu, uintptr_t fcn) { uFpLupp_t fn = (uFpLupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
 void uFpLLUU(x64emu_t *emu, uintptr_t fcn) { uFpLLUU_t fn = (uFpLLUU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uintptr_t)R_RDX, (uint64_t)R_RCX, (uint64_t)R_R8); }
+void uFpLLpU(x64emu_t *emu, uintptr_t fcn) { uFpLLpU_t fn = (uFpLLpU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (uint64_t)R_R8); }
+void uFpLpip(x64emu_t *emu, uintptr_t fcn) { uFpLpip_t fn = (uFpLpip_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (int32_t)R_RCX, (void*)R_R8); }
 void uFpLpLL(x64emu_t *emu, uintptr_t fcn) { uFpLpLL_t fn = (uFpLpLL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8); }
 void uFpLpLp(x64emu_t *emu, uintptr_t fcn) { uFpLpLp_t fn = (uFpLpLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8); }
 void uFppiip(x64emu_t *emu, uintptr_t fcn) { uFppiip_t fn = (uFppiip_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (int32_t)R_RCX, (void*)R_R8); }
@@ -6661,10 +6794,13 @@ void uFppiui(x64emu_t *emu, uintptr_t fcn) { uFppiui_t fn = (uFppiui_t)fcn; R_RA
 void uFppiLu(x64emu_t *emu, uintptr_t fcn) { uFppiLu_t fn = (uFppiLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (uintptr_t)R_RCX, (uint32_t)R_R8); }
 void uFppipp(x64emu_t *emu, uintptr_t fcn) { uFppipp_t fn = (uFppipp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
 void uFppCCC(x64emu_t *emu, uintptr_t fcn) { uFppCCC_t fn = (uFppCCC_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint8_t)R_RDX, (uint8_t)R_RCX, (uint8_t)R_R8); }
+void uFppuuu(x64emu_t *emu, uintptr_t fcn) { uFppuuu_t fn = (uFppuuu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8); }
 void uFppuup(x64emu_t *emu, uintptr_t fcn) { uFppuup_t fn = (uFppuup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8); }
 void uFppupp(x64emu_t *emu, uintptr_t fcn) { uFppupp_t fn = (uFppupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
+void uFppUuU(x64emu_t *emu, uintptr_t fcn) { uFppUuU_t fn = (uFppUuU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint64_t)R_RDX, (uint32_t)R_RCX, (uint64_t)R_R8); }
 void uFpplip(x64emu_t *emu, uintptr_t fcn) { uFpplip_t fn = (uFpplip_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (intptr_t)R_RDX, (int32_t)R_RCX, (void*)R_R8); }
 void uFpplpp(x64emu_t *emu, uintptr_t fcn) { uFpplpp_t fn = (uFpplpp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (intptr_t)R_RDX, (void*)R_RCX, (void*)R_R8); }
+void uFppLup(x64emu_t *emu, uintptr_t fcn) { uFppLup_t fn = (uFppLup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8); }
 void uFppLLu(x64emu_t *emu, uintptr_t fcn) { uFppLLu_t fn = (uFppLLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (uintptr_t)R_RCX, (uint32_t)R_R8); }
 void uFppLLp(x64emu_t *emu, uintptr_t fcn) { uFppLLp_t fn = (uFppLLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (uintptr_t)R_RCX, (void*)R_R8); }
 void uFppLpu(x64emu_t *emu, uintptr_t fcn) { uFppLpu_t fn = (uFppLpu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (uint32_t)R_R8); }
@@ -6673,6 +6809,7 @@ void uFppLpp(x64emu_t *emu, uintptr_t fcn) { uFppLpp_t fn = (uFppLpp_t)fcn; R_RA
 void uFpppip(x64emu_t *emu, uintptr_t fcn) { uFpppip_t fn = (uFpppip_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (int32_t)R_RCX, (void*)R_R8); }
 void uFpppuu(x64emu_t *emu, uintptr_t fcn) { uFpppuu_t fn = (uFpppuu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8); }
 void uFpppup(x64emu_t *emu, uintptr_t fcn) { uFpppup_t fn = (uFpppup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (void*)R_R8); }
+void uFpppLi(x64emu_t *emu, uintptr_t fcn) { uFpppLi_t fn = (uFpppLi_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (int32_t)R_R8); }
 void uFpppLu(x64emu_t *emu, uintptr_t fcn) { uFpppLu_t fn = (uFpppLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uint32_t)R_R8); }
 void uFpppLU(x64emu_t *emu, uintptr_t fcn) { uFpppLU_t fn = (uFpppLU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uint64_t)R_R8); }
 void uFpppLp(x64emu_t *emu, uintptr_t fcn) { uFpppLp_t fn = (uFpppLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8); }
@@ -7286,13 +7423,19 @@ void uFipuppp(x64emu_t *emu, uintptr_t fcn) { uFipuppp_t fn = (uFipuppp_t)fcn; R
 void uFuuuuuu(x64emu_t *emu, uintptr_t fcn) { uFuuuuuu_t fn = (uFuuuuuu_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9); }
 void uFupuufp(x64emu_t *emu, uintptr_t fcn) { uFupuufp_t fn = (uFupuufp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, getXMM(emu, 0)->f[0], (void*)R_R8); }
 void uFuppppp(x64emu_t *emu, uintptr_t fcn) { uFuppppp_t fn = (uFuppppp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9); }
+void uFUuuuUp(x64emu_t *emu, uintptr_t fcn) { uFUuuuUp_t fn = (uFUuuuUp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint64_t)R_R8, (void*)R_R9); }
 void uFULCLLp(x64emu_t *emu, uintptr_t fcn) { uFULCLLp_t fn = (uFULCLLp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint8_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
 void uFULWLLp(x64emu_t *emu, uintptr_t fcn) { uFULWLLp_t fn = (uFULWLLp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint16_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
 void uFULuLLp(x64emu_t *emu, uintptr_t fcn) { uFULuLLp_t fn = (uFULuLLp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint32_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
 void uFULULLU(x64emu_t *emu, uintptr_t fcn) { uFULULLU_t fn = (uFULULLU_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (uint64_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (uint64_t)R_R9); }
+void uFULpppp(x64emu_t *emu, uintptr_t fcn) { uFULpppp_t fn = (uFULpppp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFUpUpLp(x64emu_t *emu, uintptr_t fcn) { uFUpUpLp_t fn = (uFUpUpLp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (uint64_t)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
+void uFUppupp(x64emu_t *emu, uintptr_t fcn) { uFUppupp_t fn = (uFUppupp_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9); }
+void uFUppUip(x64emu_t *emu, uintptr_t fcn) { uFUppUip_t fn = (uFUppUip_t)fcn; R_RAX=(uint32_t)fn((uint64_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint64_t)R_RCX, (int32_t)R_R8, (void*)R_R9); }
 void uFpiippp(x64emu_t *emu, uintptr_t fcn) { uFpiippp_t fn = (uFpiippp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (int32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFpiuppu(x64emu_t *emu, uintptr_t fcn) { uFpiuppu_t fn = (uFpiuppu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (uint32_t)R_R9); }
+void uFpipiLp(x64emu_t *emu, uintptr_t fcn) { uFpipiLp_t fn = (uFpipiLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (int32_t)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
+void uFpippLp(x64emu_t *emu, uintptr_t fcn) { uFpippLp_t fn = (uFpippLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
 void uFpWuipp(x64emu_t *emu, uintptr_t fcn) { uFpWuipp_t fn = (uFpWuipp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, (uint32_t)R_RDX, (int32_t)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFpWuuCp(x64emu_t *emu, uintptr_t fcn) { uFpWuuCp_t fn = (uFpWuuCp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint16_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint8_t)R_R8, (void*)R_R9); }
 void uFpuippp(x64emu_t *emu, uintptr_t fcn) { uFpuippp_t fn = (uFpuippp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (int32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9); }
@@ -7304,22 +7447,26 @@ void uFpupuup(x64emu_t *emu, uintptr_t fcn) { uFpupuup_t fn = (uFpupuup_t)fcn; R
 void uFpupupu(x64emu_t *emu, uintptr_t fcn) { uFpupupu_t fn = (uFpupupu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (uint32_t)R_R9); }
 void uFpupupp(x64emu_t *emu, uintptr_t fcn) { uFpupupp_t fn = (uFpupupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFpupppu(x64emu_t *emu, uintptr_t fcn) { uFpupppu_t fn = (uFpupppu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (uint32_t)R_R9); }
+void uFpLiLLp(x64emu_t *emu, uintptr_t fcn) { uFpLiLLp_t fn = (uFpLiLLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (int32_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
+void uFpLUupU(x64emu_t *emu, uintptr_t fcn) { uFpLUupU_t fn = (uFpLUupU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uint64_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (uint64_t)R_R9); }
 void uFppiiii(x64emu_t *emu, uintptr_t fcn) { uFppiiii_t fn = (uFppiiii_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (int32_t)R_RCX, (int32_t)R_R8, (int32_t)R_R9); }
 void uFppiuup(x64emu_t *emu, uintptr_t fcn) { uFppiuup_t fn = (uFppiuup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (void*)R_R9); }
 void uFppiplp(x64emu_t *emu, uintptr_t fcn) { uFppiplp_t fn = (uFppiplp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (void*)R_RCX, (intptr_t)R_R8, (void*)R_R9); }
 void uFppCCCC(x64emu_t *emu, uintptr_t fcn) { uFppCCCC_t fn = (uFppCCCC_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint8_t)R_RDX, (uint8_t)R_RCX, (uint8_t)R_R8, (uint8_t)R_R9); }
 void uFppuuup(x64emu_t *emu, uintptr_t fcn) { uFppuuup_t fn = (uFppuuup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (void*)R_R9); }
 void uFppuupu(x64emu_t *emu, uintptr_t fcn) { uFppuupu_t fn = (uFppuupu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (uint32_t)R_R9); }
+void uFppLLup(x64emu_t *emu, uintptr_t fcn) { uFppLLup_t fn = (uFppLLup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (uintptr_t)R_RCX, (uint32_t)R_R8, (void*)R_R9); }
+void uFppLLLu(x64emu_t *emu, uintptr_t fcn) { uFppLLLu_t fn = (uFppLLLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (uint32_t)R_R9); }
 void uFppLpLp(x64emu_t *emu, uintptr_t fcn) { uFppLpLp_t fn = (uFppLpLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
 void uFppLppL(x64emu_t *emu, uintptr_t fcn) { uFppLppL_t fn = (uFppLppL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (void*)R_R8, (uintptr_t)R_R9); }
 void uFpppupp(x64emu_t *emu, uintptr_t fcn) { uFpppupp_t fn = (uFpppupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9); }
+void uFpppLiu(x64emu_t *emu, uintptr_t fcn) { uFpppLiu_t fn = (uFpppLiu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (int32_t)R_R8, (uint32_t)R_R9); }
 void uFpppLUL(x64emu_t *emu, uintptr_t fcn) { uFpppLUL_t fn = (uFpppLUL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uint64_t)R_R8, (uintptr_t)R_R9); }
 void uFpppLLu(x64emu_t *emu, uintptr_t fcn) { uFpppLLu_t fn = (uFpppLLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (uint32_t)R_R9); }
+void uFpppLpL(x64emu_t *emu, uintptr_t fcn) { uFpppLpL_t fn = (uFpppLpL_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8, (uintptr_t)R_R9); }
 void uFpppLpp(x64emu_t *emu, uintptr_t fcn) { uFpppLpp_t fn = (uFpppLpp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFppppuu(x64emu_t *emu, uintptr_t fcn) { uFppppuu_t fn = (uFppppuu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9); }
-void uFppppLi(x64emu_t *emu, uintptr_t fcn) { uFppppLi_t fn = (uFppppLi_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (int32_t)R_R9); }
 void uFppppLu(x64emu_t *emu, uintptr_t fcn) { uFppppLu_t fn = (uFppppLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (uint32_t)R_R9); }
-void uFppppLp(x64emu_t *emu, uintptr_t fcn) { uFppppLp_t fn = (uFppppLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
 void uFpppppi(x64emu_t *emu, uintptr_t fcn) { uFpppppi_t fn = (uFpppppi_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (int32_t)R_R9); }
 void uFpppppp(x64emu_t *emu, uintptr_t fcn) { uFpppppp_t fn = (uFpppppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFbippup(x64emu_t *emu, uintptr_t fcn) { uFbippup_t fn = (uFbippup_t)fcn; void *aligned_xcb = align_xcb_connection((void*)R_RDI); R_RAX=(uint32_t)fn(aligned_xcb, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (uint32_t)R_R8, (void*)R_R9); unalign_xcb_connection(aligned_xcb, (void*)R_RDI); }
@@ -7757,21 +7904,26 @@ void uFElppppp(x64emu_t *emu, uintptr_t fcn) { uFElppppp_t fn = (uFElppppp_t)fcn
 void uFEpiuppp(x64emu_t *emu, uintptr_t fcn) { uFEpiuppp_t fn = (uFEpiuppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (int32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFEpuuppp(x64emu_t *emu, uintptr_t fcn) { uFEpuuppp_t fn = (uFEpuuppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFEpppLpp(x64emu_t *emu, uintptr_t fcn) { uFEpppLpp_t fn = (uFEpppLpp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8, (void*)R_R9); }
+void uFEppppLi(x64emu_t *emu, uintptr_t fcn) { uFEppppLi_t fn = (uFEppppLi_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (int32_t)R_R9); }
+void uFEppppLp(x64emu_t *emu, uintptr_t fcn) { uFEppppLp_t fn = (uFEppppLp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (void*)R_R9); }
 void uFEpppppp(x64emu_t *emu, uintptr_t fcn) { uFEpppppp_t fn = (uFEpppppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9); }
 void uFiiiuuuu(x64emu_t *emu, uintptr_t fcn) { uFiiiuuuu_t fn = (uFiiiuuuu_t)fcn; R_RAX=(uint32_t)fn((int32_t)R_RDI, (int32_t)R_RSI, (int32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9, *(uint32_t*)(R_RSP + 8)); }
 void uFuippppp(x64emu_t *emu, uintptr_t fcn) { uFuippppp_t fn = (uFuippppp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
+void uFupppUup(x64emu_t *emu, uintptr_t fcn) { uFupppUup_t fn = (uFupppUup_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uint64_t)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8)); }
 void uFpippppp(x64emu_t *emu, uintptr_t fcn) { uFpippppp_t fn = (uFpippppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFpuuuuuu(x64emu_t *emu, uintptr_t fcn) { uFpuuuuuu_t fn = (uFpuuuuuu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9, *(uint32_t*)(R_RSP + 8)); }
 void uFpuuuupp(x64emu_t *emu, uintptr_t fcn) { uFpuuuupp_t fn = (uFpuuuupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFpuuuppp(x64emu_t *emu, uintptr_t fcn) { uFpuuuppp_t fn = (uFpuuuppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFpuupppp(x64emu_t *emu, uintptr_t fcn) { uFpuupppp_t fn = (uFpuupppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
+void uFpLpiUup(x64emu_t *emu, uintptr_t fcn) { uFpLpiUup_t fn = (uFpLpiUup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (int32_t)R_RCX, (uint64_t)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8)); }
+void uFpLpLLLu(x64emu_t *emu, uintptr_t fcn) { uFpLpLLLu_t fn = (uFpLpLLLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(uint32_t*)(R_RSP + 8)); }
 void uFppiippp(x64emu_t *emu, uintptr_t fcn) { uFppiippp_t fn = (uFppiippp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (int32_t)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFppiuppi(x64emu_t *emu, uintptr_t fcn) { uFppiuppi_t fn = (uFppiuppi_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9, *(int32_t*)(R_RSP + 8)); }
 void uFppiuppp(x64emu_t *emu, uintptr_t fcn) { uFppiuppp_t fn = (uFppiuppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFppuiupu(x64emu_t *emu, uintptr_t fcn) { uFppuiupu_t fn = (uFppuiupu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (int32_t)R_RCX, (uint32_t)R_R8, (void*)R_R9, *(uint32_t*)(R_RSP + 8)); }
 void uFppuuuup(x64emu_t *emu, uintptr_t fcn) { uFppuuuup_t fn = (uFppuuuup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8)); }
 void uFpppLLpu(x64emu_t *emu, uintptr_t fcn) { uFpppLLpu_t fn = (uFpppLLpu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (void*)R_R9, *(uint32_t*)(R_RSP + 8)); }
-void uFppppLiu(x64emu_t *emu, uintptr_t fcn) { uFppppLiu_t fn = (uFppppLiu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (int32_t)R_R9, *(uint32_t*)(R_RSP + 8)); }
+void uFppppLLu(x64emu_t *emu, uintptr_t fcn) { uFppppLLu_t fn = (uFppppLLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(uint32_t*)(R_RSP + 8)); }
 void uFppppppu(x64emu_t *emu, uintptr_t fcn) { uFppppppu_t fn = (uFppppppu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(uint32_t*)(R_RSP + 8)); }
 void uFppppppp(x64emu_t *emu, uintptr_t fcn) { uFppppppp_t fn = (uFppppppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void UFbCCuwwu(x64emu_t *emu, uintptr_t fcn) { UFbCCuwwu_t fn = (UFbCCuwwu_t)fcn; void *aligned_xcb = align_xcb_connection((void*)R_RDI); R_RAX=fn(aligned_xcb, (uint8_t)R_RSI, (uint8_t)R_RDX, (uint32_t)R_RCX, (int16_t)R_R8, (int16_t)R_R9, *(uint32_t*)(R_RSP + 8)); unalign_xcb_connection(aligned_xcb, (void*)R_RDI); }
@@ -7970,6 +8122,7 @@ void vFpppuiiii(x64emu_t *emu, uintptr_t fcn) { vFpppuiiii_t fn = (vFpppuiiii_t)
 void vFpppuulll(x64emu_t *emu, uintptr_t fcn) { vFpppuulll_t fn = (vFpppuulll_t)fcn; fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (intptr_t)R_R9, *(intptr_t*)(R_RSP + 8), *(intptr_t*)(R_RSP + 16)); }
 void vFpppLpppp(x64emu_t *emu, uintptr_t fcn) { vFpppLpppp_t fn = (vFpppLpppp_t)fcn; fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void vFppppiiii(x64emu_t *emu, uintptr_t fcn) { vFppppiiii_t fn = (vFppppiiii_t)fcn; fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (int32_t)R_R8, (int32_t)R_R9, *(int32_t*)(R_RSP + 8), *(int32_t*)(R_RSP + 16)); }
+void vFpppppiii(x64emu_t *emu, uintptr_t fcn) { vFpppppiii_t fn = (vFpppppiii_t)fcn; fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (int32_t)R_R9, *(int32_t*)(R_RSP + 8), *(int32_t*)(R_RSP + 16)); }
 void vFpppppuuu(x64emu_t *emu, uintptr_t fcn) { vFpppppuuu_t fn = (vFpppppuuu_t)fcn; fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (uint32_t)R_R9, *(uint32_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16)); }
 void vFppppppui(x64emu_t *emu, uintptr_t fcn) { vFppppppui_t fn = (vFppppppui_t)fcn; fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(uint32_t*)(R_RSP + 8), *(int32_t*)(R_RSP + 16)); }
 void vFppppppLL(x64emu_t *emu, uintptr_t fcn) { vFppppppLL_t fn = (vFppppppLL_t)fcn; fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(uintptr_t*)(R_RSP + 8), *(uintptr_t*)(R_RSP + 16)); }
@@ -8066,17 +8219,25 @@ void uFEipupppp(x64emu_t *emu, uintptr_t fcn) { uFEipupppp_t fn = (uFEipupppp_t)
 void uFEpuuuppp(x64emu_t *emu, uintptr_t fcn) { uFEpuuuppp_t fn = (uFEpuuuppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFEppupppp(x64emu_t *emu, uintptr_t fcn) { uFEppupppp_t fn = (uFEppupppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFEpppuppp(x64emu_t *emu, uintptr_t fcn) { uFEpppuppp_t fn = (uFEpppuppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
+void uFEppppLiu(x64emu_t *emu, uintptr_t fcn) { uFEppppLiu_t fn = (uFEppppLiu_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (int32_t)R_R9, *(uint32_t*)(R_RSP + 8)); }
 void uFEppppppp(x64emu_t *emu, uintptr_t fcn) { uFEppppppp_t fn = (uFEppppppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFuipppppp(x64emu_t *emu, uintptr_t fcn) { uFuipppppp_t fn = (uFuipppppp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (int32_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void uFuupuuiuf(x64emu_t *emu, uintptr_t fcn) { uFuupuuiuf_t fn = (uFuupuuiuf_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (int32_t)R_R9, *(uint32_t*)(R_RSP + 8), getXMM(emu, 0)->f[0]); }
 void uFulpppppp(x64emu_t *emu, uintptr_t fcn) { uFulpppppp_t fn = (uFulpppppp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (intptr_t)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
+void uFupiupppp(x64emu_t *emu, uintptr_t fcn) { uFupiupppp_t fn = (uFupiupppp_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void uFpuupupuu(x64emu_t *emu, uintptr_t fcn) { uFpuupupuu_t fn = (uFpuupupuu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (uint32_t)R_R8, (void*)R_R9, *(uint32_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16)); }
 void uFpupuuuCp(x64emu_t *emu, uintptr_t fcn) { uFpupuuuCp_t fn = (uFpupuuuCp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9, *(uint8_t*)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void uFpupLpupp(x64emu_t *emu, uintptr_t fcn) { uFpupLpupp_t fn = (uFpupLpupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
+void uFpUpULupU(x64emu_t *emu, uintptr_t fcn) { uFpUpULupU_t fn = (uFpUpULupU_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint64_t)R_RSI, (void*)R_RDX, (uint64_t)R_RCX, (uintptr_t)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8), *(uint64_t*)(R_RSP + 16)); }
+void uFpLLpLLLu(x64emu_t *emu, uintptr_t fcn) { uFpLLpLLLu_t fn = (uFpLLpLLLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(uintptr_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16)); }
+void uFpLpLLLup(x64emu_t *emu, uintptr_t fcn) { uFpLpLLLup_t fn = (uFpLpLLLup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(uint32_t*)(R_RSP + 8), *(void**)(R_RSP + 16)); }
+void uFpLpLLLLu(x64emu_t *emu, uintptr_t fcn) { uFpLpLLLLu_t fn = (uFpLpLLLLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(uintptr_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16)); }
+void uFpLpLLLpu(x64emu_t *emu, uintptr_t fcn) { uFpLpLLLpu_t fn = (uFpLpLLLpu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(void**)(R_RSP + 8), *(uint32_t*)(R_RSP + 16)); }
 void uFppipuupp(x64emu_t *emu, uintptr_t fcn) { uFppipuupp_t fn = (uFppipuupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (int32_t)R_RDX, (void*)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void uFppuuuupp(x64emu_t *emu, uintptr_t fcn) { uFppuuuupp_t fn = (uFppuuuupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void uFppuuuppu(x64emu_t *emu, uintptr_t fcn) { uFppuuuppu_t fn = (uFppuuuppu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(uint32_t*)(R_RSP + 16)); }
 void uFppupippp(x64emu_t *emu, uintptr_t fcn) { uFppupippp_t fn = (uFppupippp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (int32_t)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
+void uFpppLppLu(x64emu_t *emu, uintptr_t fcn) { uFpppLppLu_t fn = (uFpppLppLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8, (void*)R_R9, *(uintptr_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16)); }
 void uFpppLppLp(x64emu_t *emu, uintptr_t fcn) { uFpppLppLp_t fn = (uFpppLppLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8, (void*)R_R9, *(uintptr_t*)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void uFppppuppu(x64emu_t *emu, uintptr_t fcn) { uFppppuppu_t fn = (uFppppuppu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (uint32_t)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(uint32_t*)(R_RSP + 16)); }
 void uFpppppupp(x64emu_t *emu, uintptr_t fcn) { uFpppppupp_t fn = (uFpppppupp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
@@ -8279,14 +8440,19 @@ void iFppppppupp(x64emu_t *emu, uintptr_t fcn) { iFppppppupp_t fn = (iFppppppupp
 void iFppppppppu(x64emu_t *emu, uintptr_t fcn) { iFppppppppu_t fn = (iFppppppppu_t)fcn; R_RAX=(int)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16), *(uint32_t*)(R_RSP + 24)); }
 void iFppppppppp(x64emu_t *emu, uintptr_t fcn) { iFppppppppp_t fn = (iFppppppppp_t)fcn; R_RAX=(int)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16), *(void**)(R_RSP + 24)); }
 void uFEipuppppp(x64emu_t *emu, uintptr_t fcn) { uFEipuppppp_t fn = (uFEipuppppp_t)fcn; R_RAX=(uint32_t)fn(emu, (int32_t)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
+void uFEUuuppuup(x64emu_t *emu, uintptr_t fcn) { uFEUuuppuup_t fn = (uFEUuuppuup_t)fcn; R_RAX=(uint32_t)fn(emu, (uint64_t)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (void*)R_R8, (uint32_t)R_R9, *(uint32_t*)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void uFEppuipppp(x64emu_t *emu, uintptr_t fcn) { uFEppuipppp_t fn = (uFEppuipppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (int32_t)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16)); }
 void uFEpppufppp(x64emu_t *emu, uintptr_t fcn) { uFEpppufppp_t fn = (uFEpppufppp_t)fcn; R_RAX=(uint32_t)fn(emu, (void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, getXMM(emu, 0)->f[0], (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8)); }
 void uFuulpiuiuf(x64emu_t *emu, uintptr_t fcn) { uFuulpiuiuf_t fn = (uFuulpiuiuf_t)fcn; R_RAX=(uint32_t)fn((uint32_t)R_RDI, (uint32_t)R_RSI, (intptr_t)R_RDX, (void*)R_RCX, (int32_t)R_R8, (uint32_t)R_R9, *(int32_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16), getXMM(emu, 0)->f[0]); }
 void uFpuupuppuu(x64emu_t *emu, uintptr_t fcn) { uFpuupuppuu_t fn = (uFpuupuppuu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uint32_t)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (uint32_t)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(uint32_t*)(R_RSP + 16), *(uint32_t*)(R_RSP + 24)); }
 void uFpLiipLLLp(x64emu_t *emu, uintptr_t fcn) { uFpLiipLLLp_t fn = (uFpLiipLLLp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (int32_t)R_RDX, (int32_t)R_RCX, (void*)R_R8, (uintptr_t)R_R9, *(uintptr_t*)(R_RSP + 8), *(uintptr_t*)(R_RSP + 16), *(void**)(R_RSP + 24)); }
+void uFpLLpLLLup(x64emu_t *emu, uintptr_t fcn) { uFpLLpLLLup_t fn = (uFpLLpLLLup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(uintptr_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16), *(void**)(R_RSP + 24)); }
+void uFpLLpLLLpu(x64emu_t *emu, uintptr_t fcn) { uFpLLpLLLpu_t fn = (uFpLLpLLLpu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(uintptr_t*)(R_RSP + 8), *(void**)(R_RSP + 16), *(uint32_t*)(R_RSP + 24)); }
+void uFpLpLLLLup(x64emu_t *emu, uintptr_t fcn) { uFpLpLLLLup_t fn = (uFpLpLLLLup_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (uintptr_t)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (uintptr_t)R_R8, (uintptr_t)R_R9, *(uintptr_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16), *(void**)(R_RSP + 24)); }
 void uFppupipppp(x64emu_t *emu, uintptr_t fcn) { uFppupipppp_t fn = (uFppupipppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uint32_t)R_RDX, (void*)R_RCX, (int32_t)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16), *(void**)(R_RSP + 24)); }
 void uFppLpLuppp(x64emu_t *emu, uintptr_t fcn) { uFppLpLuppp_t fn = (uFppLpLuppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (uintptr_t)R_RDX, (void*)R_RCX, (uintptr_t)R_R8, (uint32_t)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16), *(void**)(R_RSP + 24)); }
 void uFpppupippp(x64emu_t *emu, uintptr_t fcn) { uFpppupippp_t fn = (uFpppupippp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (void*)R_R8, (int32_t)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16), *(void**)(R_RSP + 24)); }
+void uFpppLppLLu(x64emu_t *emu, uintptr_t fcn) { uFpppLppLLu_t fn = (uFpppLppLLu_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (uintptr_t)R_RCX, (void*)R_R8, (void*)R_R9, *(uintptr_t*)(R_RSP + 8), *(uintptr_t*)(R_RSP + 16), *(uint32_t*)(R_RSP + 24)); }
 void uFppppppppp(x64emu_t *emu, uintptr_t fcn) { uFppppppppp_t fn = (uFppppppppp_t)fcn; R_RAX=(uint32_t)fn((void*)R_RDI, (void*)R_RSI, (void*)R_RDX, (void*)R_RCX, (void*)R_R8, (void*)R_R9, *(void**)(R_RSP + 8), *(void**)(R_RSP + 16), *(void**)(R_RSP + 24)); }
 void uFbupuuuuup(x64emu_t *emu, uintptr_t fcn) { uFbupuuuuup_t fn = (uFbupuuuuup_t)fcn; void *aligned_xcb = align_xcb_connection((void*)R_RDI); R_RAX=(uint32_t)fn(aligned_xcb, (uint32_t)R_RSI, (void*)R_RDX, (uint32_t)R_RCX, (uint32_t)R_R8, (uint32_t)R_R9, *(uint32_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16), *(void**)(R_RSP + 24)); unalign_xcb_connection(aligned_xcb, (void*)R_RDI); }
 void UFbCCCuwwup(x64emu_t *emu, uintptr_t fcn) { UFbCCCuwwup_t fn = (UFbCCCuwwup_t)fcn; void *aligned_xcb = align_xcb_connection((void*)R_RDI); R_RAX=fn(aligned_xcb, (uint8_t)R_RSI, (uint8_t)R_RDX, (uint8_t)R_RCX, (uint32_t)R_R8, (int16_t)R_R9, *(int16_t*)(R_RSP + 8), *(uint32_t*)(R_RSP + 16), *(void**)(R_RSP + 24)); unalign_xcb_connection(aligned_xcb, (void*)R_RDI); }
@@ -8914,6 +9080,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFv) return 1;
 	if (fun == &IFi) return 1;
 	if (fun == &IFI) return 1;
+	if (fun == &IFU) return 1;
 	if (fun == &IFf) return 2;
 	if (fun == &IFd) return 2;
 	if (fun == &IFp) return 1;
@@ -9009,6 +9176,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &vFul) return 1;
 	if (fun == &vFuL) return 1;
 	if (fun == &vFup) return 1;
+	if (fun == &vFUI) return 1;
 	if (fun == &vFUu) return 1;
 	if (fun == &vFfC) return 2;
 	if (fun == &vFff) return 3;
@@ -9077,6 +9245,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFip) return 1;
 	if (fun == &IFII) return 1;
 	if (fun == &IFuu) return 1;
+	if (fun == &IFUI) return 1;
 	if (fun == &IFpi) return 1;
 	if (fun == &IFpu) return 1;
 	if (fun == &IFpd) return 2;
@@ -9099,11 +9268,14 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFii) return 1;
 	if (fun == &uFiu) return 1;
 	if (fun == &uFip) return 1;
+	if (fun == &uFWp) return 1;
 	if (fun == &uFui) return 1;
 	if (fun == &uFuu) return 1;
+	if (fun == &uFuU) return 1;
 	if (fun == &uFuL) return 1;
 	if (fun == &uFup) return 1;
 	if (fun == &uFUi) return 1;
+	if (fun == &uFUu) return 1;
 	if (fun == &uFUL) return 1;
 	if (fun == &uFUp) return 1;
 	if (fun == &uFpw) return 1;
@@ -9429,6 +9601,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFIII) return 1;
 	if (fun == &IFIUU) return 1;
 	if (fun == &IFupI) return 1;
+	if (fun == &IFUII) return 1;
 	if (fun == &IFUUU) return 1;
 	if (fun == &IFpIi) return 1;
 	if (fun == &IFpIu) return 1;
@@ -9455,6 +9628,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFuCC) return 1;
 	if (fun == &uFuWi) return 1;
 	if (fun == &uFuuu) return 1;
+	if (fun == &uFuuU) return 1;
 	if (fun == &uFuup) return 1;
 	if (fun == &uFufp) return 2;
 	if (fun == &uFupu) return 1;
@@ -9464,16 +9638,23 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUCL) return 1;
 	if (fun == &uFUWL) return 1;
 	if (fun == &uFUuL) return 1;
+	if (fun == &uFUup) return 1;
 	if (fun == &uFUUL) return 1;
+	if (fun == &uFUUp) return 1;
+	if (fun == &uFULp) return 1;
 	if (fun == &uFUpL) return 1;
+	if (fun == &uFUpp) return 1;
 	if (fun == &uFpii) return 1;
 	if (fun == &uFpiu) return 1;
 	if (fun == &uFpif) return 2;
+	if (fun == &uFpiL) return 1;
 	if (fun == &uFpip) return 1;
 	if (fun == &uFpCi) return 1;
+	if (fun == &uFpCL) return 1;
 	if (fun == &uFpWi) return 1;
 	if (fun == &uFpWu) return 1;
 	if (fun == &uFpWf) return 2;
+	if (fun == &uFpWL) return 1;
 	if (fun == &uFpWp) return 1;
 	if (fun == &uFpui) return 1;
 	if (fun == &uFpuW) return 1;
@@ -10017,9 +10198,17 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFiipp) return 1;
 	if (fun == &uFifff) return 4;
 	if (fun == &uFippp) return 1;
+	if (fun == &uFIupp) return 1;
+	if (fun == &uFWWWp) return 1;
+	if (fun == &uFWWLp) return 1;
+	if (fun == &uFWWpp) return 1;
 	if (fun == &uFuipi) return 1;
 	if (fun == &uFuuuu) return 1;
+	if (fun == &uFuuup) return 1;
+	if (fun == &uFuuUu) return 1;
+	if (fun == &uFuuUU) return 1;
 	if (fun == &uFuupp) return 1;
+	if (fun == &uFuUUu) return 1;
 	if (fun == &uFupup) return 1;
 	if (fun == &uFuppU) return 1;
 	if (fun == &uFuppd) return 2;
@@ -10027,24 +10216,33 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUiLL) return 1;
 	if (fun == &uFUCLp) return 1;
 	if (fun == &uFUWLp) return 1;
+	if (fun == &uFUuup) return 1;
 	if (fun == &uFUuLp) return 1;
+	if (fun == &uFUUup) return 1;
+	if (fun == &uFUUUp) return 1;
 	if (fun == &uFUULp) return 1;
+	if (fun == &uFUUpp) return 1;
 	if (fun == &uFULip) return 1;
 	if (fun == &uFULui) return 1;
+	if (fun == &uFULup) return 1;
 	if (fun == &uFULpL) return 1;
 	if (fun == &uFUpLL) return 1;
 	if (fun == &uFUpLp) return 1;
+	if (fun == &uFUppp) return 1;
 	if (fun == &uFLpUp) return 1;
 	if (fun == &uFLppp) return 1;
 	if (fun == &uFpiii) return 1;
 	if (fun == &uFpiiu) return 1;
 	if (fun == &uFpiip) return 1;
 	if (fun == &uFpiup) return 1;
+	if (fun == &uFpiLp) return 1;
 	if (fun == &uFpipi) return 1;
 	if (fun == &uFpipu) return 1;
 	if (fun == &uFpipL) return 1;
 	if (fun == &uFpipp) return 1;
 	if (fun == &uFpCCC) return 1;
+	if (fun == &uFpCLp) return 1;
+	if (fun == &uFpWLp) return 1;
 	if (fun == &uFpuii) return 1;
 	if (fun == &uFpuui) return 1;
 	if (fun == &uFpuuu) return 1;
@@ -10060,6 +10258,8 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpULp) return 1;
 	if (fun == &uFpUpp) return 1;
 	if (fun == &uFplup) return 1;
+	if (fun == &uFpLip) return 1;
+	if (fun == &uFpLui) return 1;
 	if (fun == &uFpLUL) return 1;
 	if (fun == &uFpLpU) return 1;
 	if (fun == &uFpLpL) return 1;
@@ -10072,6 +10272,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFppuu) return 1;
 	if (fun == &uFppuU) return 1;
 	if (fun == &uFppup) return 1;
+	if (fun == &uFppUu) return 1;
 	if (fun == &uFppUL) return 1;
 	if (fun == &uFpplp) return 1;
 	if (fun == &uFppLi) return 1;
@@ -10627,6 +10828,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &iFppppl) return 1;
 	if (fun == &iFppppL) return 1;
 	if (fun == &iFppppp) return 1;
+	if (fun == &IFUuIUu) return 1;
 	if (fun == &IFpLIII) return 1;
 	if (fun == &CFppCii) return 1;
 	if (fun == &CFppWii) return 1;
@@ -10636,8 +10838,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFiuuuu) return 1;
 	if (fun == &uFiuppi) return 1;
 	if (fun == &uFipupp) return 1;
+	if (fun == &uFIupUp) return 1;
+	if (fun == &uFWUWWp) return 1;
+	if (fun == &uFWUWpp) return 1;
 	if (fun == &uFuiiii) return 1;
+	if (fun == &uFupupp) return 1;
 	if (fun == &uFupLpp) return 1;
+	if (fun == &uFUUUpp) return 1;
 	if (fun == &uFULCLL) return 1;
 	if (fun == &uFULWLL) return 1;
 	if (fun == &uFULuLL) return 1;
@@ -10646,6 +10853,8 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUpUpL) return 1;
 	if (fun == &uFLpppL) return 1;
 	if (fun == &uFpiipp) return 1;
+	if (fun == &uFpipiL) return 1;
+	if (fun == &uFpippL) return 1;
 	if (fun == &uFpCCCC) return 1;
 	if (fun == &uFpWuip) return 1;
 	if (fun == &uFpuuui) return 1;
@@ -10659,8 +10868,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpuppp) return 1;
 	if (fun == &uFpULuU) return 1;
 	if (fun == &uFpUppp) return 1;
+	if (fun == &uFpLiLL) return 1;
 	if (fun == &uFpLuUL) return 1;
+	if (fun == &uFpLupL) return 1;
+	if (fun == &uFpLupp) return 1;
 	if (fun == &uFpLLUU) return 1;
+	if (fun == &uFpLLpU) return 1;
+	if (fun == &uFpLpip) return 1;
 	if (fun == &uFpLpLL) return 1;
 	if (fun == &uFpLpLp) return 1;
 	if (fun == &uFppiip) return 1;
@@ -10668,10 +10882,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFppiLu) return 1;
 	if (fun == &uFppipp) return 1;
 	if (fun == &uFppCCC) return 1;
+	if (fun == &uFppuuu) return 1;
 	if (fun == &uFppuup) return 1;
 	if (fun == &uFppupp) return 1;
+	if (fun == &uFppUuU) return 1;
 	if (fun == &uFpplip) return 1;
 	if (fun == &uFpplpp) return 1;
+	if (fun == &uFppLup) return 1;
 	if (fun == &uFppLLu) return 1;
 	if (fun == &uFppLLp) return 1;
 	if (fun == &uFppLpu) return 1;
@@ -10680,6 +10897,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpppip) return 1;
 	if (fun == &uFpppuu) return 1;
 	if (fun == &uFpppup) return 1;
+	if (fun == &uFpppLi) return 1;
 	if (fun == &uFpppLu) return 1;
 	if (fun == &uFpppLU) return 1;
 	if (fun == &uFpppLp) return 1;
@@ -11175,13 +11393,19 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFuuuuuu) return 1;
 	if (fun == &uFupuufp) return 2;
 	if (fun == &uFuppppp) return 1;
+	if (fun == &uFUuuuUp) return 1;
 	if (fun == &uFULCLLp) return 1;
 	if (fun == &uFULWLLp) return 1;
 	if (fun == &uFULuLLp) return 1;
 	if (fun == &uFULULLU) return 1;
+	if (fun == &uFULpppp) return 1;
 	if (fun == &uFUpUpLp) return 1;
+	if (fun == &uFUppupp) return 1;
+	if (fun == &uFUppUip) return 1;
 	if (fun == &uFpiippp) return 1;
 	if (fun == &uFpiuppu) return 1;
+	if (fun == &uFpipiLp) return 1;
+	if (fun == &uFpippLp) return 1;
 	if (fun == &uFpWuipp) return 1;
 	if (fun == &uFpWuuCp) return 1;
 	if (fun == &uFpuippp) return 1;
@@ -11193,22 +11417,26 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpupupu) return 1;
 	if (fun == &uFpupupp) return 1;
 	if (fun == &uFpupppu) return 1;
+	if (fun == &uFpLiLLp) return 1;
+	if (fun == &uFpLUupU) return 1;
 	if (fun == &uFppiiii) return 1;
 	if (fun == &uFppiuup) return 1;
 	if (fun == &uFppiplp) return 1;
 	if (fun == &uFppCCCC) return 1;
 	if (fun == &uFppuuup) return 1;
 	if (fun == &uFppuupu) return 1;
+	if (fun == &uFppLLup) return 1;
+	if (fun == &uFppLLLu) return 1;
 	if (fun == &uFppLpLp) return 1;
 	if (fun == &uFppLppL) return 1;
 	if (fun == &uFpppupp) return 1;
+	if (fun == &uFpppLiu) return 1;
 	if (fun == &uFpppLUL) return 1;
 	if (fun == &uFpppLLu) return 1;
+	if (fun == &uFpppLpL) return 1;
 	if (fun == &uFpppLpp) return 1;
 	if (fun == &uFppppuu) return 1;
-	if (fun == &uFppppLi) return 1;
 	if (fun == &uFppppLu) return 1;
-	if (fun == &uFppppLp) return 1;
 	if (fun == &uFpppppi) return 1;
 	if (fun == &uFpppppp) return 1;
 	if (fun == &fFlfplpl) return -2;
@@ -11420,6 +11648,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFv) return 1;
 	if (fun == &IFi) return 17;
 	if (fun == &IFI) return 1;
+	if (fun == &IFU) return 1;
 	if (fun == &IFf) return 2;
 	if (fun == &IFd) return 2;
 	if (fun == &IFp) return 1;
@@ -11515,6 +11744,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &vFul) return 17;
 	if (fun == &vFuL) return 17;
 	if (fun == &vFup) return 17;
+	if (fun == &vFUI) return 1;
 	if (fun == &vFUu) return 33;
 	if (fun == &vFfC) return 2;
 	if (fun == &vFff) return 3;
@@ -11583,6 +11813,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFip) return 17;
 	if (fun == &IFII) return 1;
 	if (fun == &IFuu) return 49;
+	if (fun == &IFUI) return 1;
 	if (fun == &IFpi) return 33;
 	if (fun == &IFpu) return 33;
 	if (fun == &IFpd) return 2;
@@ -11605,11 +11836,14 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFii) return 49;
 	if (fun == &uFiu) return 49;
 	if (fun == &uFip) return 17;
+	if (fun == &uFWp) return 1;
 	if (fun == &uFui) return 49;
 	if (fun == &uFuu) return 49;
+	if (fun == &uFuU) return 17;
 	if (fun == &uFuL) return 17;
 	if (fun == &uFup) return 17;
 	if (fun == &uFUi) return 33;
+	if (fun == &uFUu) return 33;
 	if (fun == &uFUL) return 1;
 	if (fun == &uFUp) return 1;
 	if (fun == &uFpw) return 33;
@@ -11935,6 +12169,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFIII) return 1;
 	if (fun == &IFIUU) return 1;
 	if (fun == &IFupI) return 17;
+	if (fun == &IFUII) return 1;
 	if (fun == &IFUUU) return 1;
 	if (fun == &IFpIi) return 65;
 	if (fun == &IFpIu) return 65;
@@ -11961,6 +12196,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFuCC) return 17;
 	if (fun == &uFuWi) return 81;
 	if (fun == &uFuuu) return 113;
+	if (fun == &uFuuU) return 49;
 	if (fun == &uFuup) return 49;
 	if (fun == &uFufp) return 18;
 	if (fun == &uFupu) return 81;
@@ -11970,16 +12206,23 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUCL) return 1;
 	if (fun == &uFUWL) return 1;
 	if (fun == &uFUuL) return 33;
+	if (fun == &uFUup) return 33;
 	if (fun == &uFUUL) return 1;
+	if (fun == &uFUUp) return 1;
+	if (fun == &uFULp) return 1;
 	if (fun == &uFUpL) return 1;
+	if (fun == &uFUpp) return 1;
 	if (fun == &uFpii) return 97;
 	if (fun == &uFpiu) return 97;
 	if (fun == &uFpif) return 34;
+	if (fun == &uFpiL) return 33;
 	if (fun == &uFpip) return 33;
 	if (fun == &uFpCi) return 65;
+	if (fun == &uFpCL) return 1;
 	if (fun == &uFpWi) return 65;
 	if (fun == &uFpWu) return 65;
 	if (fun == &uFpWf) return 2;
+	if (fun == &uFpWL) return 1;
 	if (fun == &uFpWp) return 1;
 	if (fun == &uFpui) return 97;
 	if (fun == &uFpuW) return 33;
@@ -12523,9 +12766,17 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFiipp) return 49;
 	if (fun == &uFifff) return 20;
 	if (fun == &uFippp) return 17;
+	if (fun == &uFIupp) return 33;
+	if (fun == &uFWWWp) return 1;
+	if (fun == &uFWWLp) return 1;
+	if (fun == &uFWWpp) return 1;
 	if (fun == &uFuipi) return 177;
 	if (fun == &uFuuuu) return 241;
+	if (fun == &uFuuup) return 113;
+	if (fun == &uFuuUu) return 177;
+	if (fun == &uFuuUU) return 49;
 	if (fun == &uFuupp) return 49;
+	if (fun == &uFuUUu) return 145;
 	if (fun == &uFupup) return 81;
 	if (fun == &uFuppU) return 17;
 	if (fun == &uFuppd) return 18;
@@ -12533,24 +12784,33 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUiLL) return 33;
 	if (fun == &uFUCLp) return 1;
 	if (fun == &uFUWLp) return 1;
+	if (fun == &uFUuup) return 97;
 	if (fun == &uFUuLp) return 33;
+	if (fun == &uFUUup) return 65;
+	if (fun == &uFUUUp) return 1;
 	if (fun == &uFUULp) return 1;
+	if (fun == &uFUUpp) return 1;
 	if (fun == &uFULip) return 65;
 	if (fun == &uFULui) return 193;
+	if (fun == &uFULup) return 65;
 	if (fun == &uFULpL) return 1;
 	if (fun == &uFUpLL) return 1;
 	if (fun == &uFUpLp) return 1;
+	if (fun == &uFUppp) return 1;
 	if (fun == &uFLpUp) return 1;
 	if (fun == &uFLppp) return 1;
 	if (fun == &uFpiii) return 225;
 	if (fun == &uFpiiu) return 225;
 	if (fun == &uFpiip) return 97;
 	if (fun == &uFpiup) return 97;
+	if (fun == &uFpiLp) return 33;
 	if (fun == &uFpipi) return 161;
 	if (fun == &uFpipu) return 161;
 	if (fun == &uFpipL) return 33;
 	if (fun == &uFpipp) return 33;
 	if (fun == &uFpCCC) return 1;
+	if (fun == &uFpCLp) return 1;
+	if (fun == &uFpWLp) return 1;
 	if (fun == &uFpuii) return 225;
 	if (fun == &uFpuui) return 225;
 	if (fun == &uFpuuu) return 225;
@@ -12566,6 +12826,8 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpULp) return 1;
 	if (fun == &uFpUpp) return 1;
 	if (fun == &uFplup) return 65;
+	if (fun == &uFpLip) return 65;
+	if (fun == &uFpLui) return 193;
 	if (fun == &uFpLUL) return 1;
 	if (fun == &uFpLpU) return 1;
 	if (fun == &uFpLpL) return 1;
@@ -12578,6 +12840,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFppuu) return 193;
 	if (fun == &uFppuU) return 65;
 	if (fun == &uFppup) return 65;
+	if (fun == &uFppUu) return 129;
 	if (fun == &uFppUL) return 1;
 	if (fun == &uFpplp) return 1;
 	if (fun == &uFppLi) return 129;
@@ -13133,6 +13396,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &iFppppl) return 1;
 	if (fun == &iFppppL) return 1;
 	if (fun == &iFppppp) return 1;
+	if (fun == &IFUuIUu) return 289;
 	if (fun == &IFpLIII) return 1;
 	if (fun == &CFppCii) return 385;
 	if (fun == &CFppWii) return 385;
@@ -13142,8 +13406,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFiuuuu) return 497;
 	if (fun == &uFiuppi) return 305;
 	if (fun == &uFipupp) return 81;
+	if (fun == &uFIupUp) return 33;
+	if (fun == &uFWUWWp) return 1;
+	if (fun == &uFWUWpp) return 1;
 	if (fun == &uFuiiii) return 497;
+	if (fun == &uFupupp) return 81;
 	if (fun == &uFupLpp) return 17;
+	if (fun == &uFUUUpp) return 1;
 	if (fun == &uFULCLL) return 1;
 	if (fun == &uFULWLL) return 1;
 	if (fun == &uFULuLL) return 65;
@@ -13152,6 +13421,8 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUpUpL) return 1;
 	if (fun == &uFLpppL) return 1;
 	if (fun == &uFpiipp) return 97;
+	if (fun == &uFpipiL) return 161;
+	if (fun == &uFpippL) return 33;
 	if (fun == &uFpCCCC) return 1;
 	if (fun == &uFpWuip) return 193;
 	if (fun == &uFpuuui) return 481;
@@ -13165,8 +13436,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpuppp) return 33;
 	if (fun == &uFpULuU) return 129;
 	if (fun == &uFpUppp) return 1;
+	if (fun == &uFpLiLL) return 65;
 	if (fun == &uFpLuUL) return 65;
+	if (fun == &uFpLupL) return 65;
+	if (fun == &uFpLupp) return 65;
 	if (fun == &uFpLLUU) return 1;
+	if (fun == &uFpLLpU) return 1;
+	if (fun == &uFpLpip) return 129;
 	if (fun == &uFpLpLL) return 1;
 	if (fun == &uFpLpLp) return 1;
 	if (fun == &uFppiip) return 193;
@@ -13174,10 +13450,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFppiLu) return 321;
 	if (fun == &uFppipp) return 65;
 	if (fun == &uFppCCC) return 1;
+	if (fun == &uFppuuu) return 449;
 	if (fun == &uFppuup) return 193;
 	if (fun == &uFppupp) return 65;
+	if (fun == &uFppUuU) return 129;
 	if (fun == &uFpplip) return 129;
 	if (fun == &uFpplpp) return 1;
+	if (fun == &uFppLup) return 129;
 	if (fun == &uFppLLu) return 257;
 	if (fun == &uFppLLp) return 1;
 	if (fun == &uFppLpu) return 257;
@@ -13186,6 +13465,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpppip) return 129;
 	if (fun == &uFpppuu) return 385;
 	if (fun == &uFpppup) return 129;
+	if (fun == &uFpppLi) return 257;
 	if (fun == &uFpppLu) return 257;
 	if (fun == &uFpppLU) return 1;
 	if (fun == &uFpppLp) return 1;
@@ -13681,13 +13961,19 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFuuuuuu) return 1009;
 	if (fun == &uFupuufp) return 210;
 	if (fun == &uFuppppp) return 17;
+	if (fun == &uFUuuuUp) return 225;
 	if (fun == &uFULCLLp) return 1;
 	if (fun == &uFULWLLp) return 1;
 	if (fun == &uFULuLLp) return 65;
 	if (fun == &uFULULLU) return 1;
+	if (fun == &uFULpppp) return 1;
 	if (fun == &uFUpUpLp) return 1;
+	if (fun == &uFUppupp) return 129;
+	if (fun == &uFUppUip) return 257;
 	if (fun == &uFpiippp) return 97;
 	if (fun == &uFpiuppu) return 609;
+	if (fun == &uFpipiLp) return 161;
+	if (fun == &uFpippLp) return 33;
 	if (fun == &uFpWuipp) return 193;
 	if (fun == &uFpWuuCp) return 193;
 	if (fun == &uFpuippp) return 97;
@@ -13699,22 +13985,26 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpupupu) return 673;
 	if (fun == &uFpupupp) return 161;
 	if (fun == &uFpupppu) return 545;
+	if (fun == &uFpLiLLp) return 65;
+	if (fun == &uFpLUupU) return 129;
 	if (fun == &uFppiiii) return 961;
 	if (fun == &uFppiuup) return 449;
 	if (fun == &uFppiplp) return 65;
 	if (fun == &uFppCCCC) return 1;
 	if (fun == &uFppuuup) return 449;
 	if (fun == &uFppuupu) return 705;
+	if (fun == &uFppLLup) return 257;
+	if (fun == &uFppLLLu) return 513;
 	if (fun == &uFppLpLp) return 1;
 	if (fun == &uFppLppL) return 1;
 	if (fun == &uFpppupp) return 129;
+	if (fun == &uFpppLiu) return 769;
 	if (fun == &uFpppLUL) return 1;
 	if (fun == &uFpppLLu) return 513;
+	if (fun == &uFpppLpL) return 1;
 	if (fun == &uFpppLpp) return 1;
 	if (fun == &uFppppuu) return 769;
-	if (fun == &uFppppLi) return 513;
 	if (fun == &uFppppLu) return 513;
-	if (fun == &uFppppLp) return 1;
 	if (fun == &uFpppppi) return 513;
 	if (fun == &uFpppppp) return 1;
 	if (fun == &fFlfplpl) return -2;
@@ -13926,6 +14216,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFv) return 1;
 	if (fun == &IFi) return 17;
 	if (fun == &IFI) return 1;
+	if (fun == &IFU) return 1;
 	if (fun == &IFf) return 2;
 	if (fun == &IFd) return 2;
 	if (fun == &IFp) return 1;
@@ -14021,6 +14312,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &vFul) return 17;
 	if (fun == &vFuL) return 17;
 	if (fun == &vFup) return 17;
+	if (fun == &vFUI) return 1;
 	if (fun == &vFUu) return 33;
 	if (fun == &vFfC) return 2;
 	if (fun == &vFff) return 3;
@@ -14089,6 +14381,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFip) return 17;
 	if (fun == &IFII) return 1;
 	if (fun == &IFuu) return 49;
+	if (fun == &IFUI) return 1;
 	if (fun == &IFpi) return 33;
 	if (fun == &IFpu) return 33;
 	if (fun == &IFpd) return 2;
@@ -14111,11 +14404,14 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFii) return 49;
 	if (fun == &uFiu) return 49;
 	if (fun == &uFip) return 17;
+	if (fun == &uFWp) return 1;
 	if (fun == &uFui) return 49;
 	if (fun == &uFuu) return 49;
+	if (fun == &uFuU) return 17;
 	if (fun == &uFuL) return 17;
 	if (fun == &uFup) return 17;
 	if (fun == &uFUi) return 33;
+	if (fun == &uFUu) return 33;
 	if (fun == &uFUL) return 1;
 	if (fun == &uFUp) return 1;
 	if (fun == &uFpw) return 33;
@@ -14441,6 +14737,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &IFIII) return 1;
 	if (fun == &IFIUU) return 1;
 	if (fun == &IFupI) return 17;
+	if (fun == &IFUII) return 1;
 	if (fun == &IFUUU) return 1;
 	if (fun == &IFpIi) return 65;
 	if (fun == &IFpIu) return 65;
@@ -14467,6 +14764,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFuCC) return 17;
 	if (fun == &uFuWi) return 81;
 	if (fun == &uFuuu) return 113;
+	if (fun == &uFuuU) return 49;
 	if (fun == &uFuup) return 49;
 	if (fun == &uFufp) return 18;
 	if (fun == &uFupu) return 81;
@@ -14476,16 +14774,23 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUCL) return 1;
 	if (fun == &uFUWL) return 1;
 	if (fun == &uFUuL) return 33;
+	if (fun == &uFUup) return 33;
 	if (fun == &uFUUL) return 1;
+	if (fun == &uFUUp) return 1;
+	if (fun == &uFULp) return 1;
 	if (fun == &uFUpL) return 1;
+	if (fun == &uFUpp) return 1;
 	if (fun == &uFpii) return 97;
 	if (fun == &uFpiu) return 97;
 	if (fun == &uFpif) return 34;
+	if (fun == &uFpiL) return 33;
 	if (fun == &uFpip) return 33;
 	if (fun == &uFpCi) return 65;
+	if (fun == &uFpCL) return 1;
 	if (fun == &uFpWi) return 65;
 	if (fun == &uFpWu) return 65;
 	if (fun == &uFpWf) return 2;
+	if (fun == &uFpWL) return 1;
 	if (fun == &uFpWp) return 1;
 	if (fun == &uFpui) return 97;
 	if (fun == &uFpuW) return 33;
@@ -15029,9 +15334,17 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFiipp) return 49;
 	if (fun == &uFifff) return 20;
 	if (fun == &uFippp) return 17;
+	if (fun == &uFIupp) return 33;
+	if (fun == &uFWWWp) return 1;
+	if (fun == &uFWWLp) return 1;
+	if (fun == &uFWWpp) return 1;
 	if (fun == &uFuipi) return 177;
 	if (fun == &uFuuuu) return 241;
+	if (fun == &uFuuup) return 113;
+	if (fun == &uFuuUu) return 177;
+	if (fun == &uFuuUU) return 49;
 	if (fun == &uFuupp) return 49;
+	if (fun == &uFuUUu) return 145;
 	if (fun == &uFupup) return 81;
 	if (fun == &uFuppU) return 17;
 	if (fun == &uFuppd) return 18;
@@ -15039,24 +15352,33 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUiLL) return 33;
 	if (fun == &uFUCLp) return 1;
 	if (fun == &uFUWLp) return 1;
+	if (fun == &uFUuup) return 97;
 	if (fun == &uFUuLp) return 33;
+	if (fun == &uFUUup) return 65;
+	if (fun == &uFUUUp) return 1;
 	if (fun == &uFUULp) return 1;
+	if (fun == &uFUUpp) return 1;
 	if (fun == &uFULip) return 65;
 	if (fun == &uFULui) return 193;
+	if (fun == &uFULup) return 65;
 	if (fun == &uFULpL) return 1;
 	if (fun == &uFUpLL) return 1;
 	if (fun == &uFUpLp) return 1;
+	if (fun == &uFUppp) return 1;
 	if (fun == &uFLpUp) return 1;
 	if (fun == &uFLppp) return 1;
 	if (fun == &uFpiii) return 225;
 	if (fun == &uFpiiu) return 225;
 	if (fun == &uFpiip) return 97;
 	if (fun == &uFpiup) return 97;
+	if (fun == &uFpiLp) return 33;
 	if (fun == &uFpipi) return 161;
 	if (fun == &uFpipu) return 161;
 	if (fun == &uFpipL) return 33;
 	if (fun == &uFpipp) return 33;
 	if (fun == &uFpCCC) return 1;
+	if (fun == &uFpCLp) return 1;
+	if (fun == &uFpWLp) return 1;
 	if (fun == &uFpuii) return 225;
 	if (fun == &uFpuui) return 225;
 	if (fun == &uFpuuu) return 225;
@@ -15072,6 +15394,8 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpULp) return 1;
 	if (fun == &uFpUpp) return 1;
 	if (fun == &uFplup) return 65;
+	if (fun == &uFpLip) return 65;
+	if (fun == &uFpLui) return 193;
 	if (fun == &uFpLUL) return 1;
 	if (fun == &uFpLpU) return 1;
 	if (fun == &uFpLpL) return 1;
@@ -15084,6 +15408,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFppuu) return 193;
 	if (fun == &uFppuU) return 65;
 	if (fun == &uFppup) return 65;
+	if (fun == &uFppUu) return 129;
 	if (fun == &uFppUL) return 1;
 	if (fun == &uFpplp) return 1;
 	if (fun == &uFppLi) return 129;
@@ -15639,6 +15964,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &iFppppl) return 1;
 	if (fun == &iFppppL) return 1;
 	if (fun == &iFppppp) return 1;
+	if (fun == &IFUuIUu) return 289;
 	if (fun == &IFpLIII) return 1;
 	if (fun == &CFppCii) return 385;
 	if (fun == &CFppWii) return 385;
@@ -15648,8 +15974,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFiuuuu) return 497;
 	if (fun == &uFiuppi) return 305;
 	if (fun == &uFipupp) return 81;
+	if (fun == &uFIupUp) return 33;
+	if (fun == &uFWUWWp) return 1;
+	if (fun == &uFWUWpp) return 1;
 	if (fun == &uFuiiii) return 497;
+	if (fun == &uFupupp) return 81;
 	if (fun == &uFupLpp) return 17;
+	if (fun == &uFUUUpp) return 1;
 	if (fun == &uFULCLL) return 1;
 	if (fun == &uFULWLL) return 1;
 	if (fun == &uFULuLL) return 65;
@@ -15658,6 +15989,8 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFUpUpL) return 1;
 	if (fun == &uFLpppL) return 1;
 	if (fun == &uFpiipp) return 97;
+	if (fun == &uFpipiL) return 161;
+	if (fun == &uFpippL) return 33;
 	if (fun == &uFpCCCC) return 1;
 	if (fun == &uFpWuip) return 193;
 	if (fun == &uFpuuui) return 481;
@@ -15671,8 +16004,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpuppp) return 33;
 	if (fun == &uFpULuU) return 129;
 	if (fun == &uFpUppp) return 1;
+	if (fun == &uFpLiLL) return 65;
 	if (fun == &uFpLuUL) return 65;
+	if (fun == &uFpLupL) return 65;
+	if (fun == &uFpLupp) return 65;
 	if (fun == &uFpLLUU) return 1;
+	if (fun == &uFpLLpU) return 1;
+	if (fun == &uFpLpip) return 129;
 	if (fun == &uFpLpLL) return 1;
 	if (fun == &uFpLpLp) return 1;
 	if (fun == &uFppiip) return 193;
@@ -15680,10 +16018,13 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFppiLu) return 321;
 	if (fun == &uFppipp) return 65;
 	if (fun == &uFppCCC) return 1;
+	if (fun == &uFppuuu) return 449;
 	if (fun == &uFppuup) return 193;
 	if (fun == &uFppupp) return 65;
+	if (fun == &uFppUuU) return 129;
 	if (fun == &uFpplip) return 129;
 	if (fun == &uFpplpp) return 1;
+	if (fun == &uFppLup) return 129;
 	if (fun == &uFppLLu) return 257;
 	if (fun == &uFppLLp) return 1;
 	if (fun == &uFppLpu) return 257;
@@ -15692,6 +16033,7 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpppip) return 129;
 	if (fun == &uFpppuu) return 385;
 	if (fun == &uFpppup) return 129;
+	if (fun == &uFpppLi) return 257;
 	if (fun == &uFpppLu) return 257;
 	if (fun == &uFpppLU) return 1;
 	if (fun == &uFpppLp) return 1;
@@ -16187,13 +16529,19 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFuuuuuu) return 1009;
 	if (fun == &uFupuufp) return 210;
 	if (fun == &uFuppppp) return 17;
+	if (fun == &uFUuuuUp) return 225;
 	if (fun == &uFULCLLp) return 1;
 	if (fun == &uFULWLLp) return 1;
 	if (fun == &uFULuLLp) return 65;
 	if (fun == &uFULULLU) return 1;
+	if (fun == &uFULpppp) return 1;
 	if (fun == &uFUpUpLp) return 1;
+	if (fun == &uFUppupp) return 129;
+	if (fun == &uFUppUip) return 257;
 	if (fun == &uFpiippp) return 97;
 	if (fun == &uFpiuppu) return 609;
+	if (fun == &uFpipiLp) return 161;
+	if (fun == &uFpippLp) return 33;
 	if (fun == &uFpWuipp) return 193;
 	if (fun == &uFpWuuCp) return 193;
 	if (fun == &uFpuippp) return 97;
@@ -16205,22 +16553,26 @@ int isSimpleWrapper(wrapper_t fun) {
 	if (fun == &uFpupupu) return 673;
 	if (fun == &uFpupupp) return 161;
 	if (fun == &uFpupppu) return 545;
+	if (fun == &uFpLiLLp) return 65;
+	if (fun == &uFpLUupU) return 129;
 	if (fun == &uFppiiii) return 961;
 	if (fun == &uFppiuup) return 449;
 	if (fun == &uFppiplp) return 65;
 	if (fun == &uFppCCCC) return 1;
 	if (fun == &uFppuuup) return 449;
 	if (fun == &uFppuupu) return 705;
+	if (fun == &uFppLLup) return 257;
+	if (fun == &uFppLLLu) return 513;
 	if (fun == &uFppLpLp) return 1;
 	if (fun == &uFppLppL) return 1;
 	if (fun == &uFpppupp) return 129;
+	if (fun == &uFpppLiu) return 769;
 	if (fun == &uFpppLUL) return 1;
 	if (fun == &uFpppLLu) return 513;
+	if (fun == &uFpppLpL) return 1;
 	if (fun == &uFpppLpp) return 1;
 	if (fun == &uFppppuu) return 769;
-	if (fun == &uFppppLi) return 513;
 	if (fun == &uFppppLu) return 513;
-	if (fun == &uFppppLp) return 1;
 	if (fun == &uFpppppi) return 513;
 	if (fun == &uFpppppp) return 1;
 	if (fun == &fFlfplpl) return -2;
