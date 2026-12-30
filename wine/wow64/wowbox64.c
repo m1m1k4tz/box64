@@ -173,6 +173,33 @@ void box_to_fpu(WOW64_CONTEXT* ctx, x64emu_t* emu)
     memcpy(fpu->XmmRegisters, emu->xmm, sizeof(emu->xmm));
 }
 
+static void drop_blocks(uintptr_t address, size_t size)
+{
+    uintptr_t start = address & ~(uintptr_t)page_mask;
+    size_t length = ROUND_SIZE(address, size);
+    cleanDBFromAddressRange(start, length, 1);
+    freeProtection(start, length);
+}
+
+static void set_guest_protection(void* address, SIZE_T size, ULONG protection)
+{
+    uint32_t prot = 0;
+
+    if (!(protection & PAGE_GUARD))
+        switch (protection & 0xff) {
+            case PAGE_READONLY: prot = PROT_READ; break;
+            case PAGE_READWRITE:
+            case PAGE_WRITECOPY: prot = PROT_READ | PROT_WRITE; break;
+            case PAGE_EXECUTE:
+            case PAGE_EXECUTE_READ: prot = PROT_READ | PROT_EXEC; break;
+            case PAGE_EXECUTE_READWRITE:
+            case PAGE_EXECUTE_WRITECOPY: prot = PROT_READ | PROT_WRITE | PROT_EXEC; break;
+        }
+    if (!prot)
+        drop_blocks((uintptr_t)address, size);
+    updateProtection((uintptr_t)address, size, prot);
+}
+
 static NTSTATUS invalidate_mapped_section(PVOID addr)
 {
     MEMORY_BASIC_INFORMATION mem_info;
@@ -191,20 +218,24 @@ static NTSTATUS invalidate_mapped_section(PVOID addr)
         size += mem_info.RegionSize;
     }
 
-    unprotectDB((uintptr_t)base, (DWORD64)size, 1);
+    drop_blocks((uintptr_t)base, (size_t)size);
     return STATUS_SUCCESS;
 }
 
 void WINAPI BTCpuFlushInstructionCache2(LPCVOID addr, SIZE_T size)
 {
     printf_log(LOG_DEBUG, "BTCpuFlushInstructionCache2(%p, %zu)\n", addr, size);
-    unprotectDB((uintptr_t)addr, (size_t)size, 1);
+    if (addr && size)
+        unprotectDB((uintptr_t)addr, (size_t)size, 1);
 }
 
 void WINAPI BTCpuFlushInstructionCacheHeavy(LPCVOID addr, SIZE_T size)
 {
     printf_log(LOG_DEBUG, "BTCpuFlushInstructionCacheHeavy(%p, %zu)\n", addr, size);
-    unprotectDB((uintptr_t)addr, (size_t)size, 1);
+    if (!addr && !size)
+        unprotectDB(0, 0x100000000ULL, 1);
+    else if (addr && size)
+        unprotectDB((uintptr_t)addr, (size_t)size, 1);
 }
 
 void* WINAPI BTCpuGetBopCode(void)
@@ -240,42 +271,34 @@ void WINAPI BTCpuUpdateProcessorInformation(SYSTEM_CPU_INFORMATION* info)
 void WINAPI BTCpuNotifyMemoryDirty(PVOID addr, SIZE_T size)
 {
     printf_log(LOG_DEBUG, "BTCpuNotifyMemoryDirty(%p, %zu)\n", addr, size);
-    unprotectDB((uintptr_t)addr, (size_t)size, 1);
+    if (addr && size)
+        unprotectDB((uintptr_t)addr, (size_t)size, 1);
 }
 
-void WINAPI BTCpuNotifyMemoryFree(PVOID addr, SIZE_T size, ULONG free_type
-#ifdef WOA
-    , BOOL is_post, NTSTATUS status
-#endif
-)
+void WINAPI BTCpuNotifyMemoryFree(PVOID addr, SIZE_T size, ULONG free_type, BOOL is_post, NTSTATUS status)
 {
-#ifdef WOA
+    (void)status;
     if (is_post || !addr)
         return;
-#endif
     printf_log(LOG_DEBUG, "BTCpuNotifyMemoryFree(%p, %zu, %u)\n", addr, size, free_type);
     if (!size)
         invalidate_mapped_section(addr);
-    else if (free_type & MEM_DECOMMIT)
-        unprotectDB((uintptr_t)ROUND_ADDR(addr, page_mask), (DWORD64)ROUND_SIZE(addr, size), 1);
+    else if (free_type & (MEM_DECOMMIT | MEM_RELEASE))
+        drop_blocks((uintptr_t)addr, (size_t)size);
 }
 
-void WINAPI BTCpuNotifyMemoryProtect(PVOID addr, SIZE_T size, DWORD new_protect
-#ifdef WOA
-    , BOOL is_post, NTSTATUS status
-#endif
-)
+void WINAPI BTCpuNotifyMemoryProtect(PVOID addr, SIZE_T size, DWORD new_protect, BOOL is_post, NTSTATUS status)
 {
-#ifdef WOA
-    if (is_post || !addr || !size)
+    if (!addr || !size)
         return;
-    unprotectDB((uintptr_t)addr, size, 1);
-#else
-    printf_log(LOG_DEBUG, "BTCpuNotifyMemoryProtect(%p, %zu, %08x)\n", addr, size, new_protect);
-    if (!(new_protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE)))
+    if (!is_post) {
+        printf_log(LOG_DEBUG, "BTCpuNotifyMemoryProtect(%p, %zu, %08lx)\n", addr, size, (unsigned long)new_protect);
+        unprotectDB((uintptr_t)addr, (size_t)size, 1);
         return;
-    unprotectDB((uintptr_t)addr, size, 1);
-#endif
+    }
+    if (!NT_SUCCESS(status))
+        return;
+    set_guest_protection(addr, size, new_protect);
 }
 
 void WINAPI BTCpuNotifyMemoryAlloc(PVOID addr, SIZE_T size, ULONG type, DWORD protect, BOOL is_post, NTSTATUS status)
@@ -285,24 +308,33 @@ void WINAPI BTCpuNotifyMemoryAlloc(PVOID addr, SIZE_T size, ULONG type, DWORD pr
     // V8 can recommit or reset code pages without calling BTCpuNotifyMemoryProtect.
     if (!addr || !size || !((type & MEM_RESET) || ((type & MEM_COMMIT) && (protect & exec))))
         return;
+    if (is_post && !NT_SUCCESS(status))
+        return;
     // A block validated before the reset took effect needs another check.
-    if (!is_post || ((type & MEM_RESET) && NT_SUCCESS(status)))
-        unprotectDB((uintptr_t)addr, size, 1);
+    if (!is_post || (type & MEM_RESET))
+        unprotectDB((uintptr_t)addr, (size_t)size, 1);
+    if (is_post && !(type & MEM_RESET))
+        set_guest_protection(addr, size, protect);
 }
 
-#ifdef WOA
 void WINAPI BTCpuNotifyUnmapViewOfSection(PVOID addr, BOOL is_post, NTSTATUS status)
 {
-    if (!is_post && addr)
+    (void)status;
+    if (!is_post && addr) {
+        printf_log(LOG_DEBUG, "BTCpuNotifyUnmapViewOfSection(%p)\n", addr);
         invalidate_mapped_section(addr);
+    }
 }
 
 void WINAPI BTCpuNotifyReadFile(HANDLE file, PVOID addr, SIZE_T size, BOOL is_post, NTSTATUS status)
 {
+    (void)file;
+    (void)status;
     if (!is_post && addr && size)
-        unprotectDB((uintptr_t)addr, size, 1);
+        unprotectDB((uintptr_t)addr, (size_t)size, 1);
 }
 
+#ifdef WOA
 static NTSTATUS init_native_wow64(void)
 {
     HMODULE module;
@@ -327,12 +359,6 @@ static NTSTATUS init_native_wow64(void)
     bopcode = bridge;
     *bopcode = 0x2ecd;
     return STATUS_SUCCESS;
-}
-#else
-void WINAPI BTCpuNotifyUnmapViewOfSection(PVOID addr, ULONG flags)
-{
-    printf_log(LOG_DEBUG, "BTCpuNotifyUnmapViewOfSection(%p, %u)\n", addr, flags);
-    invalidate_mapped_section(addr);
 }
 #endif
 
@@ -455,6 +481,9 @@ void WowBox64_RaiseGuestException(x64emu_t* emu, EXCEPTION_RECORD* rec)
     RtlRaiseStatus(status);
 }
 
+extern int fillblock_active;
+extern void* current_helper;
+
 NTSTATUS WINAPI BTCpuResetToConsistentState(EXCEPTION_POINTERS* ptrs)
 {
     printf_log(LOG_DEBUG, "BTCpuResetToConsistentState(%p)\n", ptrs);
@@ -482,6 +511,10 @@ NTSTATUS WINAPI BTCpuResetToConsistentState(EXCEPTION_POINTERS* ptrs)
         }
     }
 
+    if (fillblock_active && current_helper &&
+        (uintptr_t)my_context->mutex_dyndump.OwningThread == (uintptr_t)GetTID())
+        cancelFillBlock();
+
     dynablock_t* db = FindDynablockFromNativeAddress((void*)ctx->Pc);
     if (!db)
         return STATUS_SUCCESS;
@@ -495,13 +528,11 @@ NTSTATUS WINAPI BTCpuResetToConsistentState(EXCEPTION_POINTERS* ptrs)
             emu->regs[i].q[0] = (uint32_t)ctx->X[10 + i];
         emu->eflags.x64 = (uint32_t)ctx->X[26];
         R_RIP = x64pc ? x64pc : (uint32_t)ctx->X[27];
-        if (rec->ExceptionCode == EXCEPTION_ACCESS_VIOLATION) {
-            if (x64pc) {
-                adjust_arch(db, emu, ctx, x64pc);
-            }
-            rec->ExceptionAddress = ULongToPtr(R_EIP);
+        if (x64pc)
+            adjust_arch(db, emu, ctx, x64pc);
+        rec->ExceptionAddress = ULongToPtr(R_EIP);
+        if (rec->ExceptionCode == EXCEPTION_ACCESS_VIOLATION)
             WowBox64_RaiseGuestException(emu, rec);
-        }
         save_guest_context(wctx, emu);
     }
 
@@ -583,6 +614,8 @@ NTSTATUS WINAPI BTCpuThreadInit(void)
     emu->x64emu_parity_tab = x86emu_parity_tab;
 
     reset_fpu(emu);
+    emu->segs_offs[_FS] = calculate_fs();
+    emu->win64_teb = (uint64_t)NtCurrentTeb();
 
     NtCurrentTeb()->TlsSlots[WOW64_TLS_EMU] = emu;
     return STATUS_SUCCESS;
