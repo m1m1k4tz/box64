@@ -76,20 +76,20 @@
     do {                                                           \
         /* Clear current state at the start of a potential SEQ. */ \
         dyn->smwrite = 0;                                          \
+        dyn->smread = 0;                                           \
     } while (0)
 
-#define SMEND()                                                                                \
-    do {                                                                                       \
-        /* If there is any guest memory write, which is a SEQ, then compute the last_write. */ \
-        if (dyn->smwrite) {                                                                    \
-            int i = (ninst < dyn->size) ? ninst : (dyn->size - 1);                             \
-            while (i >= 0 && !dyn->insts[i].will_write)                                        \
-                --i;                                                                           \
-            if (i >= 0 && dyn->insts[i].x64.strongmem >= STRONGMEM_LAST_WRITE) {               \
-                dyn->insts[i].last_write = 1;                                                  \
-            }                                                                                  \
-        }                                                                                      \
-        dyn->smwrite = 0;                                                                      \
+#define SMEND()                                                                                               \
+    do {                                                                                                      \
+        /* If there is any guest memory write, which is a SEQ, then compute the last_write. */                \
+        if (dyn->smwrite) {                                                                                   \
+            int i = (ninst < dyn->size) ? ninst : (dyn->size - 1);                                            \
+            while (i >= 0 && !(dyn->insts[i].will_write && dyn->insts[i].x64.strongmem >= dyn->insts[i].will_write)) \
+                --i;                                                                                          \
+            if (i >= 0) { dyn->insts[i].last_write = 1; }                                                     \
+        }                                                                                                     \
+        dyn->smwrite = 0;                                                                                     \
+        dyn->smread = 0;                                                                                      \
     } while (0)
 
 #define SMDMB()
@@ -109,6 +109,7 @@
                     || STRONGMEM_LEVEL() >= STRONGMEM_QEMU) {            \
                     DMB_TSO();                                           \
                     dyn->smwrite = 1;                                    \
+                    dyn->smread = 0;                                     \
                 }                                                        \
             } else {                                                     \
                 /* Mark that current sequence writes to guest memory. */ \
@@ -122,6 +123,7 @@
     do {                  \
         if (lock) {       \
             DMB_ISH();    \
+            dyn->smread = 0; \
         } else {          \
             SMWRITE();    \
         }                 \
@@ -139,6 +141,7 @@
     do {                                                \
         if (STRONGMEM_LEVEL() >= STRONGMEM_SEQ_WRITE) { \
             DMB_ISHLD();                                \
+            dyn->smread = 1;                            \
         }                                               \
     } while (0)
 
@@ -147,6 +150,7 @@
     do {                 \
         if (lock) {      \
             DMB_ISH();   \
+            dyn->smread = 0; \
         } else {         \
             SMREAD();    \
         }                \
@@ -158,9 +162,19 @@
         if (STRONGMEM_LEVEL() >= dyn->insts[ninst].will_write && dyn->smwrite == 0) {           \
             /* Will write but never written, this is the start of a SEQ, put a barrier. */      \
             DMB_ISHLD();                                                                        \
+            dyn->smread = 0;                                                                    \
         } else if (STRONGMEM_LEVEL() >= STRONGMEM_LAST_WRITE && dyn->insts[ninst].last_write) { \
-            /* Last write, put a barrier */                                                     \
-            DMB_ISHST();                                                                        \
+            /* Last write: also order any intervening load before this store. */                \
+            if (dyn->smread) {                                                                  \
+                DMB_TSO();                                                                      \
+                dyn->smread = 0;                                                                \
+            } else {                                                                            \
+                DMB_ISHST();                                                                    \
+            }                                                                                   \
+        } else if (STRONGMEM_LEVEL() >= dyn->insts[ninst].will_write && dyn->smread) {          \
+            /* Intervening load within an open SEQ: order load before this store. */            \
+            DMB_ISHLD();                                                                        \
+            dyn->smread = 0;                                                                    \
         }                                                                                       \
     } while (0)
 
@@ -169,6 +183,7 @@
     do {                    \
         if (lock) {         \
             DMB_ISH();      \
+            dyn->smread = 0; \
         } else {            \
             WILLWRITE();    \
         }                   \
@@ -178,6 +193,7 @@
 #define SMSTART()         \
     do {                  \
         dyn->smwrite = 0; \
+        dyn->smread = 0;  \
     } while (0)
 
 // Will be put at the end of the SEQ
@@ -189,10 +205,15 @@
             DMB_ISHST();                                            \
         }                                                           \
         dyn->smwrite = 0;                                           \
+        dyn->smread = 0;                                            \
     } while (0)
 
 // The barrier.
-#define SMDMB() DMB_ISH()
+#define SMDMB()          \
+    do {                 \
+        DMB_ISH();       \
+        dyn->smread = 0; \
+    } while (0)
 #endif
 
 #ifndef PREFLAGSNEEDED

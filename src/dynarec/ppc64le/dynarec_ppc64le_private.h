@@ -187,6 +187,7 @@ typedef struct dynarec_ppc64le_s {
     int                 forward_ninst;  // ninst at the forward point
     uint16_t            ymm_zero;   // bitmap of ymm to zero at purge
     uint8_t             smwrite;    // for strongmem model emulation
+    uint8_t             smread;     // pending load before next store in open strongmem SEQ
     uint8_t             doublepush;
     uint8_t             doublepop;
     uint8_t             always_test;

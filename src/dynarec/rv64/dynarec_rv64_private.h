@@ -219,6 +219,7 @@ typedef struct dynarec_rv64_s {
     int                 callret_size;   // size of the array
     callret_t*          callrets;   // array of callret returns, with NOP / UDF depending on whether the block is clean or dirty
     uint8_t             smwrite;    // for strongmem model emulation
+    uint8_t             smread;     // pending load before next store in open strongmem SEQ
     uintptr_t           forward;    // address of the last end of code while testing forward
     uintptr_t           forward_to; // address of the next jump to (to check if everything is ok)
     int32_t             forward_size;   // size at the forward point

@@ -226,6 +226,7 @@ typedef struct dynarec_la64_s {
     int                  forward_ninst;  // ninst at the forward point
     uint16_t             ymm_zero;   // bitmap of ymm to zero at purge
     uint8_t              smwrite;    // for strongmem model emulation
+    uint8_t              smread;     // pending load before next store in open strongmem SEQ
     uint8_t              always_test;
     uint8_t              abort;
     uint8_t              use_x87:1;  // set if x87 regs are used
