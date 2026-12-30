@@ -120,8 +120,11 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
     if((uintptr_t)pc<0x10000)
         return 0;
 #ifdef DYNAREC
-    if(ARCH_UNALIGNED(db, x64pc))
+    if(ARCH_UNALIGNED(db, x64pc)) {
+        mutex_lock(&my_context->mutex_dyndump);
         /*return*/ mark_db_unaligned(db, x64pc);    // don't force an exit for now
+        mutex_unlock(&my_context->mutex_dyndump);
+    }
 #endif
 #if defined(DYNAREC) && defined(ARM64)
     ucontext_t *p = (ucontext_t *)ucntx;
@@ -130,6 +133,14 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
     // an access already aligned to its natural size cannot be unaligned access
     // consider it a genuine SIGBUS, for example: store to a shared file mapping past the end of the file after a truncation
     #define CHECK_ALIGNED(addr, size) if((((uintptr_t)(addr)) & ((size)-1)) == 0) return 0;
+    #define MARK_LRCPC_LOCKED(db, x64pc)              \
+        do {                                          \
+            if (arch_lrcpc(db, x64pc)) {              \
+                mutex_lock(&my_context->mutex_dyndump); \
+                mark_db_lrcpc(db, x64pc);             \
+                mutex_unlock(&my_context->mutex_dyndump); \
+            }                                         \
+        } while (0)
     //printf_log(LOG_INFO, "Checking SIGBUS special cases with pc=%p, opcode=%x, fpsimd=%p\n", pc, opcode, fpsimd);
     if((opcode&0b00111111110000000000000000000000)==0b00111001000000000000000000000000) {
         // this is STR(H/B)
@@ -183,7 +194,7 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
         volatile uint8_t* addr = (void*)(p->uc_mcontext.regs[dest] + offset);
         if(is32bits) addr = (uint8_t*)(((uintptr_t)addr)&0xffffffff);
         CHECK_ALIGNED(addr, size);
-        if(arch_lrcpc(db, x64pc)) mark_db_lrcpc(db, x64pc);    // regen dynablock without this lrcpc opcode
+        MARK_LRCPC_LOCKED(db, x64pc);    // regen dynablock without this lrcpc opcode
         uint64_t value = (val==xZR)?0:p->uc_mcontext.regs[val];
         if(size==8 && (((uintptr_t)addr)&3)==0) {
             for(int i=0; i<2; ++i)
@@ -264,7 +275,7 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
         volatile uint8_t* addr = (void*)(p->uc_mcontext.regs[dest] + offset);
         if(is32bits) addr = (uint8_t*)(((uintptr_t)addr)&0xffffffff);
         CHECK_ALIGNED(addr, 1<<scale);
-        if(arch_lrcpc(db, x64pc)) mark_db_lrcpc(db, x64pc);
+        MARK_LRCPC_LOCKED(db, x64pc);
         __uint128_t value = fpsimd->vregs[val];
         if(scale>2 && (((uintptr_t)addr)&3)==0) {
             for(int i=0; i<(1<<(scale-2)); ++i)
@@ -347,7 +358,7 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
         volatile uint8_t* addr = (void*)(p->uc_mcontext.regs[dest] + offset);
         if(is32bits) addr = (uint8_t*)(((uintptr_t)addr)&0xffffffff);
         CHECK_ALIGNED(addr, 1<<scale);
-        if(arch_lrcpc(db, x64pc)) mark_db_lrcpc(db, x64pc);
+        MARK_LRCPC_LOCKED(db, x64pc);
         __uint128_t value = 0;
         if(scale>2 && (((uintptr_t)addr)&3)==0) {
             for(int i=0; i<(1<<(scale-2)); ++i)
@@ -413,7 +424,7 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
         volatile uint8_t* addr = (void*)(p->uc_mcontext.regs[dest] + offset);
         if(is32bits) addr = (uint8_t*)(((uintptr_t)addr)&0xffffffff);
         CHECK_ALIGNED(addr, size);
-        if(arch_lrcpc(db, x64pc)) mark_db_lrcpc(db, x64pc);
+        MARK_LRCPC_LOCKED(db, x64pc);
         uint64_t value = 0;
         if(size==8 && (((uintptr_t)addr)&3)==0) {
             for(int i=0; i<2; ++i)
@@ -436,7 +447,7 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
         volatile uint8_t* addr = (void*)(p->uc_mcontext.regs[dest] + offset);
         if(is32bits) addr = (uint8_t*)(((uintptr_t)addr)&0xffffffff);
         CHECK_ALIGNED(addr, size);
-        if(arch_lrcpc(db, x64pc)) mark_db_lrcpc(db, x64pc);
+        MARK_LRCPC_LOCKED(db, x64pc);
         int32_t value = 0;
         for(int i=0; i<size; ++i)
             value |= ((int32_t)addr[i]) << (i*8);
@@ -454,7 +465,7 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
         volatile uint8_t* addr = (void*)(p->uc_mcontext.regs[dest] + offset);
         if(is32bits) addr = (uint8_t*)(((uintptr_t)addr)&0xffffffff);
         CHECK_ALIGNED(addr, 2);
-        if(arch_lrcpc(db, x64pc)) mark_db_lrcpc(db, x64pc);
+        MARK_LRCPC_LOCKED(db, x64pc);
         uint16_t value = 0;
         for(int i=0; i<2; ++i)
             value |= ((uint16_t)addr[i]) << (i*8);
@@ -472,7 +483,7 @@ int sigbus_specialcases(siginfo_t* info, void * ucntx, void* pc, void* _fpsimd, 
         volatile uint8_t* addr = (void*)(p->uc_mcontext.regs[dest] + offset);
         if(is32bits) addr = (uint8_t*)(((uintptr_t)addr)&0xffffffff);
         CHECK_ALIGNED(addr, 2);
-        if(arch_lrcpc(db, x64pc)) mark_db_lrcpc(db, x64pc);
+        MARK_LRCPC_LOCKED(db, x64pc);
         int16_t value = 0;
         for(int i=0; i<2; ++i)
             value |= ((int16_t)addr[i]) << (i*8);
