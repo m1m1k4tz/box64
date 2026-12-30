@@ -162,13 +162,12 @@ void EmitDiv0(x64emu_t* emu, void* addr, int code)
     rec.ExceptionAddress = addr;
     Box64EC_RaiseGuestException(&rec);
 #else
-    EXCEPTION_RECORD rec;
-    rec.ExceptionCode = EXCEPTION_INT_DIVIDE_BY_ZERO;
-    rec.ExceptionFlags = EXCEPTION_NONCONTINUABLE;
-    rec.ExceptionRecord = NULL;
-    rec.ExceptionAddress = addr;
-    rec.NumberParameters = 0;
-    RtlRaiseException(&rec);
+    EXCEPTION_RECORD rec = {
+        .ExceptionCode = EXCEPTION_INT_DIVIDE_BY_ZERO,
+        .ExceptionAddress = addr,
+    };
+    (void)code;
+    WowBox64_RaiseGuestException(emu, &rec);
 #endif
 }
 
@@ -186,22 +185,14 @@ void EmuInt3(void* opaque, void* addr)
     rec.ExceptionAddress = (void*)(uintptr_t)R_RIP;
     rec.NumberParameters = 1;
     Box64EC_RaiseGuestException(&rec);
-#elif defined(WOA)
+#else
     x64emu_t* emu = opaque;
+    R_RIP = *(uintptr_t*)addr - 1;
     EXCEPTION_RECORD rec = {
         .ExceptionCode = STATUS_BREAKPOINT,
-        .ExceptionAddress = (void*)(*(uintptr_t*)addr - 1),
+        .ExceptionAddress = (void*)(uintptr_t)R_RIP,
         .NumberParameters = 1,
     };
     WowBox64_RaiseGuestException(emu, &rec);
-#else
-    EXCEPTION_RECORD rec;
-
-    rec.ExceptionCode = STATUS_BREAKPOINT;
-    rec.ExceptionFlags = 0;
-    rec.ExceptionRecord = NULL;
-    rec.ExceptionAddress = addr;
-    rec.NumberParameters = 0;
-    RtlRaiseException(&rec);
 #endif
 }
